@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Code PIN — avant / après</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width:1330px;height:1000px;box-sizing:border-box;padding:40px;display:grid;grid-template-columns:repeat(3,390px);gap:40px;align-content:start;background:#d9d9d9;color:#111;font-family:Barlow,sans-serif">
+
+<section style="display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:22px">Avant</h2>
+<div style="height:844px;box-sizing:border-box;background:#08080a;color:#f4f4f5;border-radius:36px;padding:24px;display:flex;flex-direction:column;align-items:center;gap:32px;font-family:Inter,sans-serif">
+<div style="align-self:stretch;display:flex;justify-content:space-between;background:#101013;border-radius:24px;padding:16px;font-weight:700"><span>Désactivation SOS</span><span>✕</span></div>
+<div style="margin-top:60px;font-size:14px;color:#a1a1aa">Entrez votre code PIN</div>
+<div style="letter-spacing:.6em">●●○○</div>
+<div style="width:276px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;text-align:center;font-size:24px"><span style="background:#101013;border-radius:24px;padding:24px 0">1</span><span style="background:#101013;border-radius:24px;padding:24px 0">2</span><span style="background:#101013;border-radius:24px;padding:24px 0">3</span><span style="background:#101013;border-radius:24px;padding:24px 0">4</span><span style="background:#101013;border-radius:24px;padding:24px 0">5</span><span style="background:#101013;border-radius:24px;padding:24px 0">6</span><span style="background:#101013;border-radius:24px;padding:24px 0">7</span><span style="background:#101013;border-radius:24px;padding:24px 0">8</span><span style="background:#101013;border-radius:24px;padding:24px 0">9</span><span></span><span style="background:#101013;border-radius:24px;padding:24px 0">0</span><span style="padding:24px 0">⌫</span></div>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:22px">Après : saisie</h2>
+<div style="height:844px;box-sizing:border-box;background:#000;color:#fff;border-radius:36px;padding:28px 24px;display:flex;flex-direction:column">
+<button aria-label="Fermer" style="width:48px;height:48px;flex:none;display:flex;align-items:center;justify-content:center;border:1px solid #5a5a5a;border-radius:50%;background:#000;color:#fff;align-self:flex-end;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<h1 style="margin:16px 0 0;font:700 48px 'Barlow Condensed',sans-serif">Désactivation SOS</h1>
+<p style="margin:4px 0 0;font-size:18px;color:#b5b5b5">Entrez votre code PIN</p>
+<div role="status" aria-label="2 chiffres sur 4" style="flex:1;display:flex;align-items:center;justify-content:center;gap:24px"><span style="width:28px;height:28px;border-radius:50%;background:#fff"></span><span style="width:28px;height:28px;border-radius:50%;background:#fff"></span><span style="width:24px;height:24px;border-radius:50%;border:2px solid #6a6a6a"></span><span style="width:24px;height:24px;border-radius:50%;border:2px solid #6a6a6a"></span></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:92px;border-top:1px solid #3a3a3a">
+<button style="border:0;background:#000;color:#fff;font:600 44px 'Barlow Condensed',sans-serif">1</button><button style="border:0;background:#000;color:#fff;font:600 44px 'Barlow Condensed',sans-serif">2</button><button style="border:0;background:#000;color:#fff;font:600 44px 'Barlow Condensed',sans-serif">3</button><button style="border:0;background:#000;color:#fff;font:600 44px 'Barlow Condensed',sans-serif">4</button><button style="border:0;background:#000;color:#fff;font:600 44px 'Barlow Condensed',sans-serif">5</button><button style="border:0;background:#000;color:#fff;font:600 44px 'Barlow Condensed',sans-serif">6</button><button style="border:0;background:#000;color:#fff;font:600 44px 'Barlow Condensed',sans-serif">7</button><button style="border:0;background:#000;color:#fff;font:600 44px 'Barlow Condensed',sans-serif">8</button><button style="border:0;background:#000;color:#fff;font:600 44px 'Barlow Condensed',sans-serif">9</button><span></span><button style="border:0;background:#000;color:#fff;font:600 44px 'Barlow Condensed',sans-serif">0</button><button aria-label="Effacer" style="display:flex;align-items:center;justify-content:center;border:0;background:#000;color:#b5b5b5"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5h12v14H9l-7-7zM12 9l6 6M18 9l-6 6"/></svg></button>
+</div>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:22px">Après : code erroné</h2>
+<div style="background:#000;color:#fff;border-radius:36px;padding:40px 24px;display:flex;justify-content:center;gap:24px"><span style="width:28px;height:28px;border-radius:50%;background:#ff3b30"></span><span style="width:28px;height:28px;border-radius:50%;background:#ff3b30"></span><span style="width:28px;height:28px;border-radius:50%;background:#ff3b30"></span><span style="width:28px;height:28px;border-radius:50%;background:#ff3b30"></span></div>
+<p style="margin:0;font-size:15px;line-height:1.5">Points rouges, saisie effacée, secousse jusqu'à la touche suivante : comportement actuel. Grandes zones de touche sans cartes.</p>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1330,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
