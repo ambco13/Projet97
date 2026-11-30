@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Shield, Mic, MapPin, Zap, Users, Globe, Move, ArrowUpRight, ArrowDownRight, Minus } from 'lucide-react';
+import { Users, Globe, ArrowUpRight, ArrowDownRight, Minus } from 'lucide-react';
 import { Contact } from '../types';
 import { PRESENCE_ENDPOINTS, PUSH_PUBLIC_KEY_ENDPOINTS, PUSH_SUBSCRIBE_ENDPOINTS } from '../apiEndpoints';
 
@@ -71,7 +71,6 @@ const ALERT_97_BY_LANG: Record<string, string> = {
 };
 
 const ProtectedView: React.FC<Props> = ({ contacts, ownerPhone, isListening, guardianNetwork, language, protectionEnabled, onTrigger, onToggleProtection, onShowHistory, translations: t }) => {
-  const [pulse, setPulse] = useState(false);
   const [guardianCount, setGuardianCount] = useState<number>(0);
   const [trend, setTrend] = useState<'up' | 'down' | 'stable'>('stable');
   const [cloudInfo, setCloudInfo] = useState<{ latency: string; engine: string } | null>({
@@ -174,11 +173,6 @@ const ProtectedView: React.FC<Props> = ({ contacts, ownerPhone, isListening, gua
 
     registerPushSubscription().catch(() => undefined);
   }, [guardianNetwork, ownerPhone]);
-
-  useEffect(() => {
-    const pulseInterval = setInterval(() => setPulse((p) => !p), 2000);
-    return () => clearInterval(pulseInterval);
-  }, []);
 
   useEffect(() => {
     const updateTrend = (nextCount: number) => {
@@ -308,139 +302,30 @@ const ProtectedView: React.FC<Props> = ({ contacts, ownerPhone, isListening, gua
     return () => clearInterval(pollInterval);
   }, [guardianNetwork, language, ownerPhone, t.nearbySosDetected]);
 
+  const statusLabel = protectionEnabled ? t.active : (t.inactive || 'Inactif');
+
   return (
-    <div className="flex flex-col p-6 pb-36 animate-in fade-in zoom-in-95 duration-700">
-      <header className="mb-10 flex items-start justify-between gap-4">
-        <div>
-          <p className="p97-eyebrow">Projet 97</p>
-          <h1 className="p97-luxe-title text-3xl mt-1">Guardian</h1>
-        </div>
-        <div
-          className="p97-chrome-pill flex items-center gap-2 rounded-full px-3 py-2 text-[11px] font-semibold"
-          style={protectionEnabled ? { borderColor: 'var(--p97-safe-line)', color: 'var(--p97-safe)' } : { color: 'var(--p97-text-3)' }}
-        >
-          <span
-            className="w-1.5 h-1.5 rounded-full"
-            style={{ background: protectionEnabled ? 'var(--p97-safe)' : 'var(--p97-text-3)' }}
-          />
-          {protectionEnabled ? t.active : (t.inactive || 'Inactif')}
-        </div>
-      </header>
-
-      <div className="flex flex-col items-center justify-center mb-12">
-        <div className="relative w-52 h-52 flex items-center justify-center">
-          <div
-            className={`absolute inset-[-28px] rounded-full border transition-all duration-[2000ms] ${pulse ? 'scale-110 opacity-100' : 'scale-90 opacity-0'}`}
-            style={{ borderColor: 'var(--p97-safe-line)' }}
-          />
-          <div
-            className={`absolute inset-[-14px] rounded-full border transition-all duration-[1500ms] ${pulse ? 'scale-105 opacity-100' : 'scale-95 opacity-0'}`}
-            style={{ borderColor: 'var(--p97-safe-line)' }}
-          />
-
-          <div className="relative z-10 w-full h-full rounded-full p97-safe-orb flex flex-col items-center justify-center gap-3">
-            <Shield
-              size={56}
-              style={{ color: protectionEnabled ? 'var(--p97-safe)' : 'var(--p97-text-3)' }}
-              fill="currentColor"
-              fillOpacity={0.12}
-              strokeWidth={1.5}
-            />
-            <span
-              className="text-[11px] font-semibold uppercase tracking-[0.14em]"
-              style={{ color: protectionEnabled ? 'var(--p97-safe)' : 'var(--p97-text-3)' }}
-            >
-              {protectionEnabled ? t.active : (t.inactive || 'Inactif')}
-            </span>
-          </div>
-
-          {guardianNetwork && (
-            <div className="p97-mini-card absolute -bottom-5 z-20 flex items-center gap-2 rounded-full px-3.5 py-2 whitespace-nowrap">
-              {dbStatus === 'CONNECTING' ? (
-                <>
-                  <Globe size={13} className="animate-spin" style={{ color: 'var(--p97-text-3)' }} />
-                  <span className="text-[11px] font-medium" style={{ color: 'var(--p97-text-3)' }}>Sync…</span>
-                </>
-              ) : (
-                <>
-                  <Users size={13} style={{ color: dbStatus === 'LIVE' ? 'var(--p97-text-2)' : 'var(--p97-accent)' }} />
-                  <span className="text-[13px] font-semibold tabular-nums" style={{ color: 'var(--p97-text)' }}>
-                    {dbStatus === 'LIVE' ? guardianCount : '—'}
-                  </span>
-                  {dbStatus === 'LIVE' && trend === 'up' && <ArrowUpRight size={12} style={{ color: 'var(--p97-safe)' }} />}
-                  {dbStatus === 'LIVE' && trend === 'down' && <ArrowDownRight size={12} style={{ color: 'var(--p97-accent)' }} />}
-                  {(dbStatus !== 'LIVE' || trend === 'stable') && <Minus size={12} style={{ color: 'var(--p97-text-3)' }} />}
-                  {cloudInfo && dbStatus === 'LIVE' && (
-                    <span className="text-[10px] font-medium pl-2 ml-1 border-l" style={{ color: 'var(--p97-text-3)', borderColor: 'var(--p97-line)' }}>
-                      {cloudInfo.latency}
-                    </span>
-                  )}
-                </>
-              )}
-            </div>
-          )}
-        </div>
-
-        <div className="text-center mt-14 px-4">
-          <h2 className="p97-display">{t.protectionActive}</h2>
-          <div className="flex items-center justify-center gap-2 mt-3">
-            <Move size={14} style={{ color: 'var(--p97-text-3)' }} className="shrink-0" />
-            <p className="p97-body max-w-[280px]">{t.voiceInstruction}</p>
-          </div>
-        </div>
-      </div>
-
-      <div className="w-full grid grid-cols-2 gap-3 mb-6">
-        <div className="p97-luxe-card p97-section flex flex-col gap-3">
-          <Mic
-            size={18}
-            style={{ color: isListening ? 'var(--p97-safe)' : 'var(--p97-text-3)' }}
-            className={isListening ? 'animate-pulse' : ''}
-          />
-          <div>
-            <p className="p97-eyebrow">{t.microphone}</p>
-            <p className="text-sm font-semibold mt-0.5 truncate" style={{ color: 'var(--p97-text)' }}>
-              {protectionEnabled ? t.listening : (t.sleeping || 'Pause')}
-            </p>
-          </div>
-        </div>
-
-        <div className="p97-luxe-card p97-section flex flex-col gap-3">
-          <MapPin size={18} style={{ color: 'var(--p97-text-3)' }} />
-          <div>
-            <p className="p97-eyebrow">{t.gpsMesh}</p>
-            <p className="text-sm font-semibold mt-0.5 truncate" style={{ color: 'var(--p97-text)' }}>
-              {guardianNetwork ? t.community : t.private}
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div className="space-y-4">
+    <div className="p97-screen">
+      <div className="p97-scroll p97-scrollbar flex flex-col">
         {incomingAlertActive && (
-          <div
-            role="alert"
-            className="p97-section space-y-3"
-            style={{ background: 'var(--p97-accent-soft)', border: '1px solid var(--p97-accent-line)' }}
-          >
-            <p className="text-sm font-semibold" style={{ color: 'var(--p97-accent)' }}>
+          <div role="alert" className="p97-alert mb-4 shrink-0">
+            <p className="p97-title-m">
               {incomingAlertIsSelf
                 ? (t.yourSosBroadcasting || 'Votre SOS est en cours de diffusion (rayon 1 km).')
                 : (t.nearbySosDetected || 'SOS détecté à proximité (rayon 1 km)')}
             </p>
             {incomingAlertMessage && (
-              <div className="p97-mini-card p-3">
-                <p className="p97-eyebrow mb-1">{t.inAppMessage || 'MP appli'}</p>
-                <p className="text-[13px] leading-relaxed" style={{ color: 'var(--p97-text)' }}>{incomingAlertMessage}</p>
+              <div>
+                <p className="font-semibold">{t.inAppMessage || 'MP appli'}</p>
+                <p>{incomingAlertMessage}</p>
               </div>
             )}
             {incomingAlertSender && (
-              <p className="text-xs" style={{ color: 'var(--p97-text-2)' }}>{t.sender || 'Émetteur'} : {incomingAlertSender}</p>
+              <p>{t.sender || 'Émetteur'} : {incomingAlertSender}</p>
             )}
             {incomingAlertCoords && (
               <a
-                className="p97-mini-card inline-flex items-center justify-center px-4 py-2.5 text-[13px] font-medium"
-                style={{ color: 'var(--p97-text)' }}
+                className="min-h-[56px] flex items-center justify-center text-center rounded-full px-4 font-semibold bg-[var(--p97-bg)] text-[var(--p97-text)]"
                 href={`https://www.google.com/maps?q=${incomingAlertCoords.lat},${incomingAlertCoords.lng}`}
                 target="_blank"
                 rel="noreferrer"
@@ -449,45 +334,72 @@ const ProtectedView: React.FC<Props> = ({ contacts, ownerPhone, isListening, gua
               </a>
             )}
             {incomingAlertPrecision === 'approximate' && (
-              <p className="text-xs" style={{ color: 'var(--p97-text-3)' }}>
+              <p className="text-sm">
                 {t.approximateAlertHint || 'Localisation approximative (GPS indisponible pour certains guardians).'}
               </p>
             )}
           </div>
         )}
 
-        <div className="p97-luxe-card p97-section flex items-center gap-4">
-          <div className="p97-icon-tile p-3 shrink-0">
-            <Zap size={18} style={{ color: 'var(--p97-accent)' }} />
+        <header className="flex justify-between gap-3">
+          <span className="p97-muted">Projet 97 Guardian</span>
+          <strong className={protectionEnabled ? undefined : 'p97-muted'}>{statusLabel}</strong>
+        </header>
+
+        <div aria-hidden="true" dir="ltr" className={`p97-hero mt-[1.9dvh] text-start [[dir=rtl]_&]:text-right ${protectionEnabled ? '' : 'text-[var(--p97-hero-off)]'}`}>97</div>
+        <h1 className="p97-title-l">{t.protectionActive}</h1>
+        <p className="p97-muted text-[1.0625rem] leading-snug mt-1 mb-3">{t.voiceInstruction}</p>
+
+        <div className="p97-rows">
+          <div className="p97-row">
+            <span>{t.microphone}</span>
+            <strong className={`flex items-center justify-end gap-2 ${protectionEnabled ? '' : 'p97-muted'}`}>
+              {isListening && <span aria-hidden="true" className="w-2.5 h-2.5 rounded-full shrink-0 animate-pulse bg-[var(--p97-text)] ring-4 ring-[var(--p97-line)]" />}
+              {protectionEnabled ? t.listening : (t.sleeping || 'Pause')}
+            </strong>
           </div>
-          <div className="flex-1 min-w-0">
-            <p className="p97-eyebrow">{t.alertNetwork}</p>
-            <p className="text-sm font-semibold truncate mt-0.5" style={{ color: 'var(--p97-text)' }}>
-              {contacts.length} {t.contacts} + {t.guardianNet}
-            </p>
+          <div className="p97-row">
+            <span>{t.gpsMesh}</span>
+            <strong>{guardianNetwork ? t.community : t.private}</strong>
           </div>
+          <div className="p97-row">
+            <span>{t.alertNetwork}</span>
+            <strong>{contacts.length} {t.contacts} + {t.guardianNet}</strong>
+          </div>
+          {guardianNetwork && (
+            <div className="p97-row" aria-label={t.guardianNet}>
+              <span className="flex"><Users size={20} aria-hidden="true" /></span>
+              {dbStatus === 'CONNECTING' ? (
+                <span className="flex items-center justify-end gap-2 p97-muted">
+                  <Globe size={16} className="animate-spin" />
+                  Sync…
+                </span>
+              ) : (
+                <span className="flex items-center justify-end gap-2">
+                  <strong className="tabular-nums">{dbStatus === 'LIVE' ? guardianCount : '—'}</strong>
+                  {dbStatus === 'LIVE' && trend === 'up' && <ArrowUpRight size={18} />}
+                  {dbStatus === 'LIVE' && trend === 'down' && <ArrowDownRight size={18} />}
+                  {(dbStatus !== 'LIVE' || trend === 'stable') && <Minus size={18} className="p97-muted" />}
+                  {cloudInfo && dbStatus === 'LIVE' && <span className="p97-muted">{cloudInfo.latency}</span>}
+                </span>
+              )}
+            </div>
+          )}
         </div>
 
-        {protectionEnabled && (
-          <button
-            onClick={onTrigger}
-            className="w-full p97-sos-luxe py-5 text-sm font-semibold uppercase tracking-[0.08em] active:scale-[0.98]"
-          >
-            {t.manualSos}
-          </button>
-        )}
-        <button
-          onClick={onToggleProtection}
-          className="w-full p97-toggle-action py-4 text-[13px] font-medium active:scale-[0.99]"
-          style={protectionEnabled ? undefined : { color: 'var(--p97-safe)', borderColor: 'var(--p97-safe-line)' }}
-        >
-          {protectionEnabled ? (t.disableProtection || 'Désactiver la protection') : (t.enableProtection || 'Activer la protection')}
-        </button>
-
         {cloudInfo && (
-          <p className="text-center font-mono text-[10px] pt-1" style={{ color: 'var(--p97-text-3)' }}>
-            {t.engine}: {cloudInfo.engine}
-          </p>
+          <p className="text-xs pt-1.5 text-[var(--p97-text-muted)] break-all">{t.engine}: {cloudInfo.engine}</p>
+        )}
+      </div>
+
+      <div className="p97-actions">
+        {protectionEnabled ? (
+          <>
+            <button onClick={onTrigger} className="p97-sos">{t.manualSos}</button>
+            <button onClick={onToggleProtection} className="p97-ghost">{t.disableProtection || 'Désactiver la protection'}</button>
+          </>
+        ) : (
+          <button onClick={onToggleProtection} className="p97-outline p97-big mb-3">{t.enableProtection || 'Activer la protection'}</button>
         )}
       </div>
     </div>
