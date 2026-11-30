@@ -389,7 +389,7 @@ const App: React.FC = () => {
       dir={langMeta.dir}
     >
       <div
-        className="p97-scrollbar flex flex-col flex-1 min-h-0 relative z-10 overflow-y-auto scroll-smooth"
+        className="p97-scrollbar flex flex-col flex-1 min-h-0 overflow-y-auto scroll-smooth"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >

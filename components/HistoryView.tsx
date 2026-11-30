@@ -100,7 +100,7 @@ const HistoryView: React.FC<Props> = ({ logs, language, onClose, translations: t
   }, { TRIGGER: 0, AUDIO: 0, LOCATION: 0, DETERRENCE: 0, SYSTEM: 0 }), [logs]);
 
   return (
-    <div className="p97-screen relative">
+    <div className="p97-screen">
       <div className="p97-scroll p97-scrollbar flex flex-col">
         <button onClick={onClose} aria-label={t.close || 'Fermer'} className="p97-icon-btn self-end"><X size={22} /></button>
         <h1 className="p97-title-xl mt-2">{t.logs}</h1>
@@ -174,7 +174,7 @@ const HistoryView: React.FC<Props> = ({ logs, language, onClose, translations: t
       )}
 
       {selectedMap && (
-        <div className="p97-page absolute inset-0 z-[120] flex flex-col p-6">
+        <div className="p97-page absolute inset-0 z-[120] flex flex-col p-6" style={{ paddingTop: 'calc(1.5rem + var(--p97-safe-top))', paddingBottom: 'calc(1.5rem + var(--p97-safe-bottom))' }}>
           <button onClick={() => setSelectedMap(null)} aria-label={t.close || 'Fermer'} className="p97-icon-btn self-end mb-4"><X size={22} /></button>
           <div className="flex-1 min-h-0 overflow-hidden rounded-[var(--p97-r-lg)] bg-[var(--p97-map)]">
             {selectedMap.coordinates && <MapView lat={selectedMap.coordinates.lat} lng={selectedMap.coordinates.lng} zoom={18} />}

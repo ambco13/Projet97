@@ -193,7 +193,7 @@ const EmergencyView: React.FC<Props> = ({ ownerName, ownerPhone, contacts, langu
 
   return (
     <div className="p97-danger-room absolute inset-0 z-50 flex flex-col overflow-y-auto select-none">
-      <header className="shrink-0 px-6 pt-[clamp(14px,3.3dvh,28px)] pb-4">
+      <header className="shrink-0 px-6 pb-4" style={{ paddingTop: 'calc(clamp(14px, 3.3dvh, 28px) + var(--p97-safe-top))' }}>
         <div className="flex justify-between items-baseline gap-3">
           <h1 className="p97-title-sos">{t.sosActive}</h1>
           <span dir="ltr" className="p97-condensed text-[clamp(1.75rem,5.2dvh,2.75rem)] tabular-nums">{seconds}s</span>
@@ -210,7 +210,7 @@ const EmergencyView: React.FC<Props> = ({ ownerName, ownerPhone, contacts, langu
         )}
       </header>
 
-      <div className="relative flex-1 min-h-[120px] bg-[var(--p97-map)]">
+      <div className="p97-emergency-map relative flex-1 bg-[var(--p97-map)]">
         <div className="absolute inset-0">
           {coords
             ? <MapView lat={coords.lat} lng={coords.lng} zoom={17} />
