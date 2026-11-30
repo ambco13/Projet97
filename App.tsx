@@ -385,7 +385,7 @@ const App: React.FC = () => {
 
   return (
     <div 
-      className="p97-shell p97-luxe-bg flex flex-col h-[100dvh] max-w-md mx-auto overflow-hidden relative border-x border-[var(--p97-line)] sm:my-4 sm:h-[calc(100dvh-2rem)] sm:rounded-[var(--p97-r-xl)]"
+      className="p97-shell flex flex-col h-[100dvh] max-w-md mx-auto overflow-hidden relative border-x border-[var(--p97-line)] sm:my-4 sm:h-[calc(100dvh-2rem)] sm:rounded-[var(--p97-r-xl)]"
       dir={langMeta.dir}
     >
       <div

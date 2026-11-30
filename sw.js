@@ -1,10 +1,10 @@
-const CACHE_NAME = 'projet97-v2';
+const CACHE_NAME = 'projet97-v3';
 const ASSETS = [
   '/',
   '/index.html',
   '/manifest.json',
   'https://cdn.tailwindcss.com',
-  'https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap'
+  'https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Hebrew:wght@400;600;700&display=swap'
 ];
 
 self.addEventListener('install', (event) => {
