@@ -1,6 +1,5 @@
 
 import React, { useEffect, useState, useRef } from 'react';
-import { Lock, Volume2, Send } from 'lucide-react';
 import { Contact } from '../types';
 import { MESSAGE_COMPOSE_ENDPOINTS, PRESENCE_ENDPOINTS } from '../apiEndpoints';
 import MapView from './MapView';
@@ -193,65 +192,52 @@ const EmergencyView: React.FC<Props> = ({ ownerName, ownerPhone, contacts, langu
   }, [contacts, language]);
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col p-6 sm:p-8 overflow-hidden select-none p97-danger-room">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_12%,var(--p97-accent-soft),transparent_32rem)] emergency-pulse pointer-events-none"></div>
-      <div className="relative z-10 flex flex-col h-full">
-        <header className="flex justify-between items-center mb-5">
-          <div className="flex items-center gap-2.5">
-            <span className="w-2 h-2 rounded-full animate-pulse" style={{ background: 'var(--p97-accent)' }} />
-            <span className="text-[13px] font-semibold uppercase tracking-[0.1em]" style={{ color: 'var(--p97-accent)' }}>{t.sosActive}</span>
-          </div>
-          <div className="font-mono text-sm tabular-nums" style={{ color: 'var(--p97-text-3)' }}>{seconds}s</div>
-        </header>
+    <div className="p97-danger-room absolute inset-0 z-50 flex flex-col overflow-y-auto select-none">
+      <header className="shrink-0 px-6 pt-[clamp(14px,3.3dvh,28px)] pb-4">
+        <div className="flex justify-between items-baseline gap-3">
+          <h1 className="p97-title-sos">{t.sosActive}</h1>
+          <span dir="ltr" className="p97-condensed text-[clamp(1.75rem,5.2dvh,2.75rem)] tabular-nums">{seconds}s</span>
+        </div>
+        {coords && contacts.length > 0 && (
+          <p role="status" className="min-h-[1.5em] text-lg font-semibold leading-snug">
+            {appMessageStatus === 'sending' && (t.appMessageSending || 'Message Projet 97 en cours avant SMS natif…')}
+            {appMessageStatus === 'sent' && (t.appMessageSent || 'Message Projet 97 envoyé. Ouverture de Messages…')}
+            {appMessageStatus === 'failed' && (t.appMessageFailed || 'Message appli indisponible : ouverture de Messages quand même.')}
+          </p>
+        )}
+        {nearbyGuardians !== null && (
+          <p className="text-lg leading-snug">{nearbyGuardians} {t.nearbyGuardians}</p>
+        )}
+      </header>
 
-        <div className="flex-1 flex flex-col items-center overflow-y-auto p97-scrollbar pb-4 gap-4">
-          <div className="w-full h-64 p97-luxe-card overflow-hidden relative shrink-0">
-            {coords
-              ? <MapView lat={coords.lat} lng={coords.lng} zoom={17} />
-              : <div className="w-full h-full flex items-center justify-center text-[13px]" style={{ color: 'var(--p97-text-3)' }}>Recherche GPS…</div>}
-          </div>
+      <div className="relative flex-1 min-h-[120px] bg-[var(--p97-map)]">
+        <div className="absolute inset-0">
+          {coords
+            ? <MapView lat={coords.lat} lng={coords.lng} zoom={17} />
+            : <div className="w-full h-full flex items-center justify-center text-lg"><span dir="ltr">Recherche GPS…</span></div>}
+        </div>
+      </div>
 
-          <button
-            disabled={!coords || appMessageStatus === 'sending'}
-            onClick={shareLocation}
-            className="w-full p97-sos-luxe py-5 flex flex-col items-center justify-center gap-1 disabled:opacity-30 disabled:cursor-not-allowed shrink-0 active:scale-[0.99]"
-          >
-            <span className="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.08em]">
-              <Send size={18} />{t.alertContacts}
-            </span>
-            <span className="text-xs opacity-75 font-normal normal-case">
-              {appMessageStatus === 'sending' ? (t.appMessageSending || 'Envoi du message Projet 97…') : t.sendingLocation}
-            </span>
-          </button>
-
-          {appMessageStatus !== 'idle' && (
-            <div role="status" className="w-full p97-luxe-card p97-section text-[13px]" style={{ color: 'var(--p97-text-2)' }}>
-              {appMessageStatus === 'sending' && (t.appMessageSending || 'Message Projet 97 en cours avant SMS natif…')}
-              {appMessageStatus === 'sent' && (t.appMessageSent || 'Message Projet 97 envoyé. Ouverture de Messages…')}
-              {appMessageStatus === 'failed' && (t.appMessageFailed || 'Message appli indisponible : ouverture de Messages quand même.')}
-            </div>
-          )}
-
-          <div className="w-full p97-luxe-card p97-section">
-            <div className="flex items-center gap-2.5 mb-2">
-              <Volume2 size={16} style={{ color: 'var(--p97-text-3)' }} />
-              <p className="p97-eyebrow">{t.voiceDeterrence}</p>
-            </div>
-            <p className="text-[13px] leading-relaxed italic" style={{ color: 'var(--p97-text-2)' }}>« {t.voiceMsg} »</p>
-            {nearbyGuardians !== null && (
-              <p className="text-xs font-medium mt-3" style={{ color: 'var(--p97-safe)' }}>
-                {nearbyGuardians} {t.nearbyGuardians}
-              </p>
-            )}
-          </div>
+      <div className="shrink-0 flex flex-col gap-3 px-6 pt-3 bg-[var(--p97-bg)]" style={{ paddingBottom: 'calc(clamp(12px, 2.8dvh, 24px) + var(--p97-safe-bottom))' }}>
+        <div className="p97-muted text-[0.9375rem] leading-snug">
+          <p className="font-semibold text-[var(--p97-text)]">{t.voiceDeterrence}</p>
+          <p>« {t.voiceMsg} »</p>
         </div>
 
-        <div className="mt-auto pt-4 shrink-0" style={{ paddingBottom: 'var(--p97-safe-bottom)' }}>
-          <button onClick={onDeactivate} className="w-full p97-toggle-action py-4 flex items-center justify-center gap-2.5 text-sm font-medium active:scale-[0.99]">
-            <Lock size={17} />
-            {t.deactivate}
-          </button>
-        </div>
+        <button
+          disabled={!coords || appMessageStatus === 'sending'}
+          onClick={shareLocation}
+          className="p97-solid p97-big flex flex-col items-center justify-center"
+        >
+          <span>{t.alertContacts}</span>
+          <span className="text-base font-normal [font-family:var(--p97-font)]">
+            {appMessageStatus === 'sending' ? (t.appMessageSending || 'Envoi du message Projet 97…') : t.sendingLocation}
+          </span>
+        </button>
+
+        <button onClick={onDeactivate} className="p97-outline min-h-[56px] text-lg">
+          {t.deactivate}
+        </button>
       </div>
     </div>
   );
