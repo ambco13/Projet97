@@ -80,7 +80,7 @@
             /* Mouvement */
             --p97-ease: cubic-bezier(0.4, 0, 0.2, 1);
             --p97-dur:  180ms;
-            --p97-ease-curtain: cubic-bezier(.16, 1, .3, 1);
+            --p97-ease-splash: cubic-bezier(.16, 1, .3, 1);
 
             /* Zones sûres PWA (encoche / home indicator) */
             --p97-safe-top:    env(safe-area-inset-top, 0px);
@@ -336,9 +336,12 @@
         .p97-key:active { background: var(--p97-surface-1); }
 
         /* ============================================================
-           LANCEMENT — rideau : le logo monte depuis un masque, un trait
-           s'étire, puis le rideau se lève. Ne capte aucun toucher.
+           LANCEMENT — le logo monte depuis un masque, un trait s'étire,
+           puis un cercle s'ouvre depuis le centre (effet « Forme »).
+           Ne capte aucun toucher.
            ============================================================ */
+        /* Rayon du cercle : déclaré pour pouvoir l'animer. */
+        @property --p97-hole { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
         .p97-splash {
             position: fixed;
             inset: 0;
@@ -350,23 +353,24 @@
             gap: 22px;
             background: var(--p97-bg);
             pointer-events: none;
-            clip-path: inset(0 0 0 0);
-            transition: clip-path 1.2s var(--p97-ease-curtain);
+            -webkit-mask-image: radial-gradient(circle farthest-corner, transparent var(--p97-hole), #000 calc(var(--p97-hole) + 1px));
+            mask-image: radial-gradient(circle farthest-corner, transparent var(--p97-hole), #000 calc(var(--p97-hole) + 1px));
+            transition: --p97-hole 1.2s cubic-bezier(.65, 0, .35, 1);
         }
-        .p97-splash-out { clip-path: inset(0 0 100% 0); }
+        .p97-splash-out { --p97-hole: 100%; }
         .p97-splash-mark { width: min(60vw, 50dvh, 260px); aspect-ratio: 1; overflow: hidden; }
         .p97-splash-mark img {
             width: 100%;
             height: 100%;
             transform: translateY(110%);
-            animation: p97-splash-up 1s var(--p97-ease-curtain) forwards;
+            animation: p97-splash-up 1s var(--p97-ease-splash) forwards;
         }
         .p97-splash-line {
             width: 120px;
             height: 1px;
             background: var(--p97-accent);
             transform: scaleX(0);
-            animation: p97-splash-grow 1.1s var(--p97-ease-curtain) .55s forwards;
+            animation: p97-splash-grow 1.1s var(--p97-ease-splash) .55s forwards;
         }
         @keyframes p97-splash-up { to { transform: none; } }
         @keyframes p97-splash-grow { to { transform: scaleX(1); } }

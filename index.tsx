@@ -14,7 +14,7 @@ root.render(
   </React.StrictMode>
 );
 
-// Le rideau de lancement se lève après l'entrée du logo.
+// L'écran de lancement s'ouvre après l'entrée du logo.
 const SPLASH_HOLD_MS = 1500;
 const splash = document.getElementById('splash');
 if (splash) {
