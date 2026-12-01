@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Réglages — avant / après</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width:1330px;height:1400px;box-sizing:border-box;padding:40px;display:grid;grid-template-columns:repeat(3,390px);gap:40px;align-content:start;background:#d9d9d9;color:#111;font-family:Barlow,sans-serif">
+
+<section style="display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:22px">Avant</h2>
+<div style="background:#08080a;color:#f4f4f5;border-radius:36px;padding:24px;display:flex;flex-direction:column;gap:16px;font-family:Inter,sans-serif;font-size:14px">
+<div style="display:flex;justify-content:space-between"><div><div style="font-size:24px;font-weight:700">Réglages</div><div style="font-size:11px;color:#71717a">ÉDITION DU PROTOCOLE</div></div><span style="background:#101013;border-radius:16px;padding:12px">←</span></div>
+<div style="align-self:flex-end;background:#17171c;border-radius:99px;padding:8px 12px;font-size:12px">FR ▾</div>
+<div style="background:#101013;border-radius:24px;padding:20px"><div style="font-size:11px;color:#71717a">STATUT CLOUD</div>Base de données connectée</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px"><div style="background:#101013;border-radius:24px;padding:20px">GPS<br><span style="color:#34d399">Actif</span></div><div style="background:#101013;border-radius:24px;padding:20px">Micro<br><span style="color:#34d399">Actif</span></div></div>
+<div style="background:#101013;border-radius:24px;padding:20px">Code PIN<div style="background:#17171c;border-radius:16px;padding:16px;text-align:center;font-size:24px;letter-spacing:.6em;margin-top:12px">••••</div></div>
+<div style="background:#101013;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:12px">Identité<div style="background:#17171c;border-radius:16px;padding:14px">[Nom]</div><div style="background:#17171c;border-radius:16px;padding:14px">+33...</div><div style="font-size:12px;color:#71717a">Ce numéro permet à vos contacts de recevoir HELP même hors du rayon 1 km.</div></div>
+<div style="background:#101013;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:12px">Contacts d'Urgence<div style="background:#17171c;border-radius:16px;padding:14px;display:flex;justify-content:space-between"><span>[Nom]<br><span style="color:#71717a">+33 …</span></span><span>🗑</span></div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><div style="background:#17171c;border-radius:16px;padding:12px">Nom</div><div style="background:#17171c;border-radius:16px;padding:12px">Mobile (+33...)</div></div><div style="font-size:12px;color:#71717a">Ajoutez le numéro mobile de la personne à prévenir, idéalement avec l’indicatif pays.</div><div style="background:#17171c;border-radius:16px;padding:12px;text-align:center">Ajouter</div></div>
+<div style="background:#ee5a4d;border-radius:24px;padding:16px;text-align:center;font-weight:600">Enregistrer les modifications</div>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:22px">Après : réglages</h2>
+<div style="background:#000;color:#fff;border-radius:36px;padding:28px 24px 0;display:flex;flex-direction:column;font-size:17px">
+<div style="display:flex;justify-content:space-between;align-items:center"><button aria-label="Réglages" style="width:48px;height:48px;flex:none;display:flex;align-items:center;justify-content:center;border:1px solid #5a5a5a;border-radius:50%;background:#000;color:#fff;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button aria-expanded="false" style="min-height:48px;border:1px solid #5a5a5a;border-radius:24px;padding:0 18px;background:#000;color:#fff;font:600 16px Barlow,sans-serif">FR</button></div>
+<h1 style="margin:12px 0 0;font:700 52px 'Barlow Condensed',sans-serif">Réglages</h1>
+<p style="margin:0 0 16px;color:#b5b5b5">Édition du protocole</p>
+<div style="border-top:1px solid #3a3a3a">
+<div style="display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #3a3a3a"><span style="color:#b5b5b5">Statut cloud</span><strong>Base de données connectée</strong></div>
+<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid #3a3a3a"><span style="color:#b5b5b5">GPS</span><button style="min-height:48px;border:0;background:transparent;color:#fff;font:600 17px Barlow,sans-serif">Actif</button></div>
+<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid #3a3a3a"><span style="color:#b5b5b5">Micro</span><button style="min-height:48px;border:0;background:transparent;color:#fff;font:600 17px Barlow,sans-serif">Actif</button></div>
+</div>
+<h2 style="margin:28px 0 8px;font:700 28px 'Barlow Condensed',sans-serif">Code PIN</h2>
+<input type="password" aria-label="Code PIN" placeholder="••••" style="box-sizing:border-box;width:100%;height:64px;border:1px solid #5a5a5a;border-radius:12px;background:#000;color:#fff;text-align:center;font-size:28px;letter-spacing:.6em">
+<h2 style="margin:28px 0 8px;font:700 28px 'Barlow Condensed',sans-serif">Identité</h2>
+<input aria-label="Identité" placeholder="Nom de la victime" style="box-sizing:border-box;width:100%;height:52px;border:1px solid #5a5a5a;border-radius:12px;background:#000;color:#fff;padding:0 14px;font:400 17px Barlow,sans-serif;margin-bottom:8px">
+<input aria-label="Votre mobile" placeholder="Votre mobile (+33...)" style="box-sizing:border-box;width:100%;height:52px;border:1px solid #5a5a5a;border-radius:12px;background:#000;color:#fff;padding:0 14px;font:400 17px Barlow,sans-serif">
+<p style="margin:8px 0 0;font-size:15px;line-height:1.4;color:#b5b5b5">Ce numéro permet à vos contacts de recevoir HELP même hors du rayon 1 km.</p>
+<h2 style="margin:28px 0 8px;font:700 28px 'Barlow Condensed',sans-serif">Contacts d'urgence</h2>
+<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid #3a3a3a;border-bottom:1px solid #3a3a3a"><span><strong>[Nom]</strong><br><span style="color:#b5b5b5">+33 …</span></span><button aria-label="Supprimer [Nom]" style="width:48px;height:48px;flex:none;display:flex;align-items:center;justify-content:center;border:1px solid #5a5a5a;border-radius:50%;background:#000;color:#fff;color:#ff6b61;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13"/></svg></button></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px"><input aria-label="Nom du contact" placeholder="Nom" style="min-width:0;height:52px;box-sizing:border-box;border:1px solid #5a5a5a;border-radius:12px;background:#000;color:#fff;padding:0 14px;font:400 16px Barlow,sans-serif"><input aria-label="Mobile du contact" placeholder="Mobile (+33...)" style="min-width:0;height:52px;box-sizing:border-box;border:1px solid #5a5a5a;border-radius:12px;background:#000;color:#fff;padding:0 14px;font:400 16px Barlow,sans-serif"></div>
+<p style="margin:8px 0;font-size:15px;line-height:1.4;color:#b5b5b5">Ajoutez le numéro mobile de la personne à prévenir, idéalement avec l’indicatif pays (+33, +972...). En SOS, l’app prépare un SMS vers tous les numéros enregistrés.</p>
+<button style="min-height:48px;border:1px solid #fff;border-radius:24px;background:#000;color:#fff;font:600 17px Barlow,sans-serif">Ajouter</button>
+<button style="min-height:64px;margin:28px 0 20px;border:0;border-radius:32px;background:#fff;color:#000;font:700 26px 'Barlow Condensed',sans-serif">Enregistrer les modifications</button>
+<nav style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:4px -12px 12px;padding:6px;border-radius:36px;background:#1c1c1c;font-size:14px;font-weight:600"><a href="Main.dc.html" style="min-height:60px;border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#d0d0d0;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Actif</a><a href="Archives.dc.html" style="min-height:60px;border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#d0d0d0;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6M3 4v4h4M12 8v4l3 2"/></svg>Archives</a><a href="Reglages.dc.html" aria-current="page" style="min-height:60px;border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#fff;color:#000;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 17h16M15 4v6M9 14v6"/></svg>Réglages</a></nav>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:22px">Après : première ouverture</h2>
+<div style="background:#000;color:#fff;border-radius:36px;padding:28px 24px;display:flex;flex-direction:column;gap:14px;font-size:17px">
+<div aria-hidden="true" style="font:700 150px/.95 'Barlow Condensed',sans-serif;color:#4a4a4a">97</div>
+<h1 style="margin:0;font:700 44px 'Barlow Condensed',sans-serif">Projet 97</h1>
+<p style="margin:0;color:#b5b5b5">Protocole Guardian</p>
+<p style="margin:0;color:#b5b5b5">Mêmes sections que les réglages, sans navigation ni retour.</p>
+<div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #3a3a3a;padding:8px 0"><span style="color:#b5b5b5">GPS</span><button style="min-height:48px;border:0;border-radius:24px;padding:0 18px;background:#fff;color:#000;font:600 16px Barlow,sans-serif">Activer</button></div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:-14px;border-top:1px solid #3a3a3a;border-bottom:1px solid #3a3a3a;padding:8px 0"><span style="color:#ff6b61">Micro</span><button style="min-height:48px;border:0;border-radius:24px;padding:0 18px;background:#fff;color:#000;font:600 16px Barlow,sans-serif">Activer</button></div>
+<button disabled style="min-height:64px;border:0;border-radius:32px;background:#2a2a2a;color:#9a9a9a;font:700 26px 'Barlow Condensed',sans-serif">Activer la protection</button>
+</div>
+<h2 style="margin:12px 0 0;font-size:22px">Menu langue ouvert</h2>
+<div style="background:#000;color:#fff;border-radius:24px;padding:8px 24px;font-size:18px">
+<div aria-current="true" style="margin:6px -12px;padding:12px;border-radius:24px;background:#fff;color:#000;font-weight:600">Français</div><div style="padding:14px 0;border-bottom:1px solid #3a3a3a">English</div><div lang="he" dir="rtl" style="padding:14px 0;border-bottom:1px solid #3a3a3a">עברית</div><div lang="ar" dir="rtl" style="padding:14px 0">العربية</div>
+</div>
+<p style="margin:0;font-size:15px;line-height:1.5">À valider : drapeaux emoji retirés du menu. Autre état : "Synchronisation...". Le bouton principal reste désactivé tant que GPS et micro ne sont pas actifs.</p>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1330,"height":1400}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { Shield, History, Settings } from 'lucide-react';
+import { Shield, History, SlidersHorizontal } from 'lucide-react';
 import { AppState, Contact, EmergencyLog, AppConfig } from './types';
 import SetupView from './components/SetupView';
 import ProtectedView from './components/ProtectedView';
@@ -385,15 +385,11 @@ const App: React.FC = () => {
 
   return (
     <div 
-      className="p97-shell p97-luxe-bg flex flex-col h-screen max-w-md mx-auto overflow-hidden relative border-x border-[var(--p97-line)] sm:my-4 sm:h-[calc(100vh-2rem)] sm:rounded-[var(--p97-r-xl)]"
+      className="p97-shell flex flex-col h-[100dvh] max-w-md mx-auto overflow-hidden relative border-x border-[var(--p97-line)] sm:my-4 sm:h-[calc(100dvh-2rem)] sm:rounded-[var(--p97-r-xl)]"
       dir={langMeta.dir}
     >
-      <div className={`absolute inset-0 transition-opacity duration-1000 pointer-events-none z-0 ${state === 'EMERGENCY' ? 'opacity-100' : 'opacity-0'}`}>
-         <div className="absolute inset-0 bg-[var(--p97-accent-soft)] emergency-pulse" />
-      </div>
-
       <div
-        className="p97-scrollbar flex-1 relative z-10 overflow-y-auto scroll-smooth"
+        className="p97-scrollbar flex flex-col flex-1 min-h-0 overflow-y-auto scroll-smooth"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
@@ -441,11 +437,11 @@ const App: React.FC = () => {
       </div>
 
       {showNav && (
-        <nav className="p97-nav absolute bottom-4 left-4 right-4 px-2 flex justify-around items-center z-30 h-[4.5rem]">
+        <nav className="p97-tabs relative z-30">
           {([
             { tab: 'PROTECTED' as const, Icon: Shield, label: t.active },
             { tab: 'HISTORY' as const, Icon: History, label: t.logs },
-            { tab: 'SETUP' as const, Icon: Settings, label: t.settings },
+            { tab: 'SETUP' as const, Icon: SlidersHorizontal, label: t.settings },
           ]).map(({ tab, Icon, label }) => {
             const isActive = activeTab === tab;
             return (
@@ -453,12 +449,9 @@ const App: React.FC = () => {
                 key={tab}
                 onClick={() => { setActiveTab(tab); if (tab === 'PROTECTED') setState('PROTECTED'); }}
                 aria-current={isActive ? 'page' : undefined}
-                className={`flex flex-1 flex-col items-center justify-center gap-1.5 h-full rounded-[var(--p97-r-md)] transition-colors duration-200 ${
-                  isActive ? 'text-[var(--p97-accent)]' : 'text-[var(--p97-text-3)] hover:text-[var(--p97-text-2)]'
-                }`}
               >
-                <Icon size={21} strokeWidth={isActive ? 2.4 : 1.9} />
-                <span className="text-[10px] font-semibold tracking-wide">{label}</span>
+                <Icon size={24} strokeWidth={2} />
+                <span>{label}</span>
               </button>
             );
           })}

@@ -7,7 +7,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Projet 97">
-    <meta name="theme-color" content="#08080a">
+    <meta name="theme-color" content="#000000">
     <meta name="description" content="Système de sécurité personnel intelligent.">
     
     <link rel="manifest" href="manifest.json">
@@ -21,7 +21,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Hebrew:wght@400;600;700&display=swap" rel="stylesheet">
     
     <!-- Leaflet JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
@@ -29,50 +29,51 @@
     <style>
         /* ============================================================
            PROJET 97 — DESIGN TOKENS
-           Mono-accent corail. Le vert et l'ambre sont sémantiques
-           (état), jamais décoratifs. Aucune autre teinte.
+           Noir franc, blanc, un seul rouge (SOS et urgence).
+           L'ambre signale une alerte reçue.
            ============================================================ */
         :root {
             color-scheme: dark;
 
-            /* Surfaces — échelle d'élévation à 4 niveaux */
-            --p97-bg:        #08080a;
-            --p97-surface-1: #101013;
-            --p97-surface-2: #17171c;
-            --p97-surface-3: #1f1f25;
+            /* Surfaces */
+            --p97-bg:        #000;
+            --p97-surface-1: #1c1c1c;
+            --p97-map:       #1b1b1b;
 
             /* Lignes */
-            --p97-line:        rgba(255, 255, 255, 0.08);
-            --p97-line-strong: rgba(255, 255, 255, 0.14);
+            --p97-line:        #3a3a3a;
+            --p97-line-strong: #5a5a5a;
 
-            /* Texte — contrastes vérifiés sur --p97-surface-1 */
-            --p97-text:   #f4f4f5;  /* 17.4:1 */
-            --p97-text-2: #a1a1aa;  /*  7.4:1 */
-            --p97-text-3: #71717a;  /*  4.0:1 — décoratif / non essentiel */
+            /* Texte */
+            --p97-text:       #fff;
+            --p97-text-2:     #b5b5b5;
+            --p97-text-muted: #8e8e8e;
+            --p97-text-tab:   #d0d0d0;
+            --p97-text-off:   #6a6a6a;
+            --p97-hero-off:   #4a4a4a;
 
-            /* Accent unique : corail. Sert l'action ET l'urgence. */
-            --p97-accent:       #ee5a4d;
-            --p97-accent-hover: #f4705f;
-            --p97-accent-press: #d94a3e;
-            --p97-accent-soft:  rgba(238, 90, 77, 0.12);
-            --p97-accent-line:  rgba(238, 90, 77, 0.32);
+            /* États désactivés */
+            --p97-disabled-bg:   #2a2a2a;
+            --p97-disabled-text: #9a9a9a;
+
+            /* Rouge : SOS et urgence. */
+            --p97-accent:       #d70015;
+            --p97-accent-soft:  rgba(215, 0, 21, 0.3);
+            --p97-error:        #ff3b30;
+            --p97-error-text:   #ff6b61;
+
+            /* Polices */
+            --p97-font: 'Barlow', 'Noto Sans Hebrew', 'Noto Sans Arabic', system-ui, sans-serif;
+            --p97-font-condensed: 'Barlow Condensed', 'Noto Sans Hebrew', 'Noto Sans Arabic', system-ui, sans-serif;
 
             /* États sémantiques — usage strictement fonctionnel */
-            --p97-safe:      #34d399;
-            --p97-safe-soft: rgba(52, 211, 153, 0.10);
-            --p97-safe-line: rgba(52, 211, 153, 0.22);
-            --p97-warn:      #fbbf24;
+            --p97-warn:      #ffb000;
 
             /* Rayons — échelle à 4 crans, plus de valeurs ad hoc */
             --p97-r-sm: 0.75rem;
             --p97-r-md: 1rem;
             --p97-r-lg: 1.5rem;
             --p97-r-xl: 2rem;
-
-            /* Élévation */
-            --p97-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-            --p97-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.36);
-            --p97-shadow-lg: 0 20px 56px rgba(0, 0, 0, 0.46);
 
             /* Mouvement */
             --p97-ease: cubic-bezier(0.4, 0, 0.2, 1);
@@ -87,14 +88,13 @@
            BASE
            ============================================================ */
         body {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            background: #000;
+            font-family: var(--p97-font);
+            background: var(--p97-bg);
             color: var(--p97-text);
             overflow: hidden;
             -webkit-tap-highlight-color: transparent;
             -webkit-font-smoothing: antialiased;
             text-rendering: optimizeLegibility;
-            font-feature-settings: 'cv11', 'ss01';
             user-select: none;
             position: fixed;
             width: 100%;
@@ -103,7 +103,7 @@
 
         /* Un seul anneau de focus pour toute l'app, clavier uniquement. */
         :focus-visible {
-            outline: 2px solid var(--p97-accent);
+            outline: 2px solid var(--p97-text);
             outline-offset: 2px;
             border-radius: var(--p97-r-sm);
         }
@@ -125,221 +125,201 @@
            STRUCTURE
            ============================================================ */
         .p97-shell {
-            background: var(--p97-bg);
-            box-shadow: var(--p97-shadow-lg);
-            padding-top: var(--p97-safe-top);
-        }
-        .p97-luxe-bg {
             position: relative;
             isolation: isolate;
             background: var(--p97-bg);
+            padding-top: var(--p97-safe-top);
         }
-        .p97-page {
-            background: var(--p97-bg);
-        }
-        .p97-danger-room {
-            background: #0b0505;
-        }
-
-        /* ============================================================
-           TYPOGRAPHIE — hiérarchie par taille et graisse, pas par
-           tout-en-noir-majuscule.
-           ============================================================ */
-        .p97-display {
-            font-size: clamp(1.875rem, 8vw, 2.5rem);
-            font-weight: 700;
-            letter-spacing: -0.035em;
-            line-height: 1.05;
-            color: var(--p97-text);
-        }
-        .p97-luxe-title {
-            font-weight: 700;
-            letter-spacing: -0.03em;
-            line-height: 1.1;
-            color: var(--p97-text);
-        }
-        .p97-eyebrow {
-            font-size: 0.6875rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--p97-text-3);
-        }
-        .p97-body {
-            font-size: 0.875rem;
-            font-weight: 400;
-            line-height: 1.55;
-            color: var(--p97-text-2);
-        }
-        .p97-title {
-            color: var(--p97-text);
-        }
-
-        /* ============================================================
-           SURFACES
-           ============================================================ */
-        .p97-luxe-card,
-        .p97-glass {
-            background: var(--p97-surface-1);
-            border: 1px solid var(--p97-line);
-            border-radius: var(--p97-r-lg);
-            transition: border-color var(--p97-dur) var(--p97-ease),
-                        background var(--p97-dur) var(--p97-ease);
-        }
-        .p97-luxe-card:hover {
-            border-color: var(--p97-line-strong);
-        }
-        .p97-section {
-            position: relative;
-            border-radius: var(--p97-r-lg);
-            padding: 1.25rem;
-        }
-        .p97-mini-card,
-        .p97-icon-tile,
-        .p97-chrome-pill,
-        .p97-soft {
-            background: var(--p97-surface-2);
-            border: 1px solid var(--p97-line);
-            border-radius: var(--p97-r-md);
-            transition: border-color var(--p97-dur) var(--p97-ease),
-                        background var(--p97-dur) var(--p97-ease);
-        }
-        .p97-mini-card:hover {
-            border-color: var(--p97-line-strong);
-        }
-
-        /* ============================================================
-           CHAMPS
-           ============================================================ */
-        .p97-field {
-            width: 100%;
-            border-radius: var(--p97-r-md);
-            border: 1px solid var(--p97-line);
-            background: var(--p97-surface-2);
-            color: var(--p97-text);
-            outline: none;
-            transition: border-color var(--p97-dur) var(--p97-ease),
-                        box-shadow var(--p97-dur) var(--p97-ease);
-        }
-        .p97-field:focus {
-            border-color: var(--p97-accent-line);
-            box-shadow: 0 0 0 3px var(--p97-accent-soft);
-        }
-        .p97-field::placeholder {
-            color: var(--p97-text-3);
-        }
-
-        /* ============================================================
-           ACTIONS — cible tactile 48px minimum partout.
-           ============================================================ */
-        .p97-sos-luxe,
-        .p97-primary,
-        .p97-danger {
-            background: var(--p97-accent);
-            color: #fff;
-            border: 1px solid transparent;
-            border-radius: var(--p97-r-lg);
-            min-height: 48px;
-            box-shadow: var(--p97-shadow-md);
-            transition: background var(--p97-dur) var(--p97-ease),
-                        transform var(--p97-dur) var(--p97-ease);
-        }
-        .p97-sos-luxe:hover:not(:disabled),
-        .p97-primary:hover:not(:disabled) {
-            background: var(--p97-accent-hover);
-        }
-        .p97-sos-luxe:active:not(:disabled),
-        .p97-primary:active:not(:disabled) {
-            background: var(--p97-accent-press);
-        }
-        .p97-toggle-action,
-        .p97-language-trigger {
-            background: var(--p97-surface-2);
-            border: 1px solid var(--p97-line);
-            border-radius: var(--p97-r-md);
-            min-height: 44px;
-            color: var(--p97-text-2);
-            transition: border-color var(--p97-dur) var(--p97-ease),
-                        color var(--p97-dur) var(--p97-ease);
-        }
-        .p97-toggle-action:hover,
-        .p97-language-trigger:hover {
-            border-color: var(--p97-line-strong);
-            color: var(--p97-text);
-        }
-
-        /* ============================================================
-           MENU LANGUES
-           ============================================================ */
-        .p97-language-menu {
-            background: var(--p97-surface-2);
-            border: 1px solid var(--p97-line-strong);
-            border-radius: var(--p97-r-md);
-            box-shadow: var(--p97-shadow-lg);
-        }
-        .p97-language-item {
-            border: 1px solid transparent;
-            background: transparent;
-            border-radius: var(--p97-r-sm);
-            min-height: 44px;
-        }
-        .p97-language-item-active {
-            border-color: var(--p97-accent-line);
-            background: var(--p97-accent-soft);
-        }
-
-        /* ============================================================
-           ÉTAT « PROTÉGÉ » — le vert signifie la sécurité, rien d'autre.
-           ============================================================ */
-        .p97-safe-orb {
-            background:
-                radial-gradient(circle at 50% 40%, var(--p97-safe-soft), transparent 70%),
-                var(--p97-surface-1);
-            border: 1px solid var(--p97-safe-line);
-        }
-
-        /* ============================================================
-           NAVIGATION
-           ============================================================ */
-        .p97-nav {
-            background: color-mix(in srgb, var(--p97-surface-1) 88%, transparent);
-            border: 1px solid var(--p97-line);
-            border-radius: var(--p97-r-lg);
-            box-shadow: var(--p97-shadow-md);
-            backdrop-filter: blur(20px);
-            margin-bottom: var(--p97-safe-bottom);
-        }
-
-        /* ============================================================
-           DIVERS
-           ============================================================ */
+        .p97-page { background: var(--p97-bg); }
+        .p97-danger-room { background: var(--p97-accent); }
         .p97-scrollbar::-webkit-scrollbar { width: 4px; }
         .p97-scrollbar::-webkit-scrollbar-thumb {
             background: var(--p97-line-strong);
             border-radius: 99px;
         }
-        .p97-aurora {
-            background: radial-gradient(circle, var(--p97-accent-soft), transparent 70%);
-            filter: blur(28px);
-        }
-        .emergency-pulse {
-            animation: pulse-accent 1.6s var(--p97-ease) infinite;
-        }
-        @keyframes pulse-accent {
-            0%   { box-shadow: 0 0 0 0 rgba(238, 90, 77, 0.55); }
-            70%  { box-shadow: 0 0 0 22px rgba(238, 90, 77, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(238, 90, 77, 0); }
-        }
-        .animate-spin-slow { animation: spin 3s linear infinite; }
-        @keyframes spin {
-            from { transform: rotate(0deg); }
-            to   { transform: rotate(360deg); }
-        }
         .leaflet-container {
-            background: var(--p97-surface-1) !important;
+            background: var(--p97-map) !important;
             border: none !important;
         }
         .leaflet-control-attribution { display: none !important; }
+
+        /* ============================================================
+           ÉCRANS — colonne flexible : le contenu défile, les actions
+           restent visibles quelle que soit la hauteur.
+           ============================================================ */
+        .p97-screen { display: flex; flex-direction: column; flex: 1 0 auto; height: 100%; min-height: 0; }
+        .p97-scroll { flex: 1 1 0; min-height: 0; overflow-y: auto; padding: clamp(14px, 3.3dvh, 28px) 24px 12px; }
+        .p97-actions { flex: none; display: flex; flex-direction: column; gap: 6px; padding: 8px 24px 4px; }
+
+        /* ============================================================
+           TYPOGRAPHIE
+           ============================================================ */
+        .p97-condensed { font-family: var(--p97-font-condensed); font-weight: 700; }
+        .p97-hero {
+            font-family: var(--p97-font-condensed);
+            font-weight: 700;
+            font-size: clamp(4.5rem, min(23.7dvh, 51vw), 12.5rem);
+            line-height: 0.95;
+        }
+        .p97-title-xl { font-family: var(--p97-font-condensed); font-weight: 700; font-size: clamp(2rem, min(6.2dvh, 13vw), 3.25rem); line-height: 1.05; }
+        .p97-title-l { font-family: var(--p97-font-condensed); font-weight: 700; font-size: clamp(1.75rem, min(4.8dvh, 10.5vw), 2.5rem); line-height: 1.1; }
+        .p97-title-m { font-family: var(--p97-font-condensed); font-weight: 700; font-size: 1.75rem; line-height: 1.15; }
+        .p97-muted { color: var(--p97-text-2); }
+
+        /* ============================================================
+           LISTES ET CHAMPS
+           ============================================================ */
+        .p97-rows { border-top: 1px solid var(--p97-line); }
+        .p97-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding-block: clamp(6px, 1.1dvh, 9px);
+            border-bottom: 1px solid var(--p97-line);
+        }
+        .p97-row > :first-child { color: var(--p97-text-2); flex: none; }
+        .p97-row > :last-child { text-align: end; overflow-wrap: anywhere; }
+        .p97-row > :last-child:not(button) { min-width: 0; }
+        .p97-input {
+            width: 100%;
+            min-width: 0;
+            min-height: 52px;
+            padding: 0 14px;
+            border: 1px solid var(--p97-line-strong);
+            border-radius: var(--p97-r-sm);
+            background: var(--p97-bg);
+            color: var(--p97-text);
+            font-size: 1.0625rem;
+        }
+        .p97-input::placeholder { color: var(--p97-text-muted); }
+
+        /* ============================================================
+           ACTIONS — cible tactile 48px minimum.
+           ============================================================ */
+        .p97-sos, .p97-solid, .p97-outline, .p97-pill, .p97-ghost {
+            min-height: 48px;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            padding-inline: 18px;
+            font-weight: 600;
+            transition: transform var(--p97-dur) var(--p97-ease), opacity var(--p97-dur) var(--p97-ease);
+        }
+        .p97-sos, .p97-solid, .p97-outline { flex: none; width: 100%; }
+        .p97-sos:active:not(:disabled), .p97-solid:active:not(:disabled), .p97-outline:active:not(:disabled) { transform: scale(0.98); }
+        .p97-sos {
+            min-height: clamp(72px, 13.3dvh, 112px);
+            background: var(--p97-accent);
+            color: var(--p97-text);
+            font-family: var(--p97-font-condensed);
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+        .p97-solid { background: var(--p97-text); color: var(--p97-bg); }
+        .p97-outline { border-color: var(--p97-text); background: var(--p97-bg); color: var(--p97-text); }
+        .p97-pill { border-color: var(--p97-line-strong); background: transparent; color: var(--p97-text); }
+        .p97-ghost { flex: none; background: transparent; color: var(--p97-text-2); font-weight: 400; text-decoration: underline; }
+        .p97-big { min-height: clamp(60px, 11dvh, 104px); font-family: var(--p97-font-condensed); font-size: 1.875rem; font-weight: 700; line-height: 1.1; }
+        .p97-sos:disabled, .p97-solid:disabled, .p97-outline:disabled, .p97-pill:disabled {
+            border-color: var(--p97-disabled-bg);
+            background: var(--p97-disabled-bg);
+            color: var(--p97-disabled-text);
+            cursor: not-allowed;
+        }
+        .p97-filter { font-size: 0.9375rem; font-weight: 400; }
+        .p97-filter:disabled { border-color: var(--p97-disabled-bg); background: transparent; color: var(--p97-text-off); }
+        .p97-pill[aria-pressed='true'] { border-color: var(--p97-text); background: var(--p97-text); color: var(--p97-bg); }
+        .p97-icon-btn {
+            flex: none;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--p97-line-strong);
+            border-radius: 50%;
+            background: var(--p97-bg);
+            color: var(--p97-text);
+        }
+
+        /* ============================================================
+           ONGLETS ET ALERTE
+           ============================================================ */
+        .p97-tabs {
+            flex: none;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 4px;
+            margin: 4px 12px calc(12px + var(--p97-safe-bottom));
+            padding: 6px;
+            border-radius: 36px;
+            background: var(--p97-surface-1);
+        }
+        .p97-tabs button {
+            min-height: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            border-radius: 30px;
+            color: var(--p97-text-tab);
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        .p97-tabs button[aria-current='page'] { background: var(--p97-text); color: var(--p97-bg); }
+        .p97-alert {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 20px;
+            border-radius: var(--p97-r-lg);
+            background: var(--p97-warn);
+            color: var(--p97-bg);
+            overflow-wrap: anywhere;
+        }
+        .p97-alert :focus-visible { outline-color: var(--p97-bg); }
+
+        /* ============================================================
+           URGENCE ET CLAVIER
+           ============================================================ */
+        .p97-title-sos { font-family: var(--p97-font-condensed); font-weight: 700; font-size: clamp(2.25rem, min(7.1dvh, 15vw), 3.75rem); line-height: 1.05; }
+        .p97-emergency-map { min-height: 120px; }
+        .p97-pin-dots { min-height: 64px; }
+        .p97-keypad {
+            flex: none;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-auto-rows: clamp(56px, 10.9dvh, 92px);
+            border-top: 1px solid var(--p97-line);
+        }
+        .p97-key {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--p97-r-md);
+            font-family: var(--p97-font-condensed);
+            font-size: 2.75rem;
+            font-weight: 600;
+        }
+        .p97-key:active { background: var(--p97-surface-1); }
+
+        /* Écrans bas (paysage, petits téléphones couchés). */
+        @media (max-height: 560px) {
+            .p97-shell { margin-block: 0 !important; height: 100dvh !important; border-radius: 0 !important; }
+            .p97-emergency-map { min-height: 0; }
+            .p97-big { min-height: 56px; font-size: 1.5rem; }
+            .p97-keypad { grid-auto-rows: 48px; }
+            .p97-pin-close { position: absolute; inset-inline-end: 24px; }
+            .p97-pin-dots { min-height: 40px; }
+            .p97-key { font-size: 1.75rem; }
+            .p97-actions { flex-direction: row; align-items: center; gap: 12px; }
+            .p97-actions .p97-outline { margin-bottom: 0; }
+            .p97-sos { flex: 1; min-height: 56px; font-size: 1.375rem; line-height: 1; }
+            .p97-actions .p97-ghost { flex: 0 1 34%; padding-inline: 4px; line-height: 1.2; }
+            .p97-tabs button { min-height: 48px; flex-direction: row; gap: 6px; }
+        }
     </style>
 <script type="importmap">
 {

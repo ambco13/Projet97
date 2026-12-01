@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
-import { UserPlus, Trash2, ShieldCheck, Key, MapPin, ArrowLeft, ArrowRight, Globe, ChevronDown, Mic, Cloud } from 'lucide-react';
+import { Trash2, ArrowLeft, ArrowRight, Globe, ChevronDown } from 'lucide-react';
 import { Contact, AppConfig } from '../types';
 import { languages } from '../translations';
 
@@ -76,172 +76,134 @@ const SetupView: React.FC<Props> = ({ onComplete, onLanguageChange, onCancel, in
 
   const isReady = ownerName.trim().length > 0 && ownerPhone.trim().length > 0 && contacts.length > 0 && pin.length === 4 && geoState === 'SUCCESS' && micState === 'SUCCESS';
 
-  return (
-    <div className="p-6 sm:p-8 pb-32 animate-in fade-in slide-in-from-bottom-6 duration-700 relative min-h-full">
-      <div className={`absolute top-20 z-50 ${isRtl ? 'left-6' : 'right-6'}`}>
-        <button 
-          onClick={() => setShowLangMenu(!showLangMenu)}
-          aria-expanded={showLangMenu}
-          className="p97-language-trigger flex items-center gap-2 px-3 py-2 rounded-full transition-all active:scale-95"
-        >
-          <Globe size={14} />
-          <span className="text-xs font-medium uppercase tracking-wide">
-            {(languages[language] || languages.fr).shortName}
-          </span>
-          <ChevronDown size={12} className={`transition-transform duration-300 ${showLangMenu ? 'rotate-180' : ''}`} />
-        </button>
+  const ltrField = 'p97-input [[dir=rtl]_&]:text-right';
 
-        {showLangMenu && (
-          <div className={`p97-language-menu absolute top-full mt-2 p-1.5 min-w-[180px] animate-in fade-in slide-in-from-top-1 duration-200 ${isRtl ? 'left-0' : 'right-0'}`}>
-            {Object.entries(languages).map(([code, meta]) => {
-              const isActive = language === code;
-              return (
-                <button
-                  key={code}
-                  onClick={() => selectLanguage(code)}
-                  aria-current={isActive ? 'true' : undefined}
-                  className={`p97-language-item w-full flex items-center gap-3 px-3 py-2.5 transition-all ${isActive ? 'p97-language-item-active' : 'hover:bg-white/5'}`}
-                  style={{ color: isActive ? 'var(--p97-accent)' : 'var(--p97-text-2)' }}
-                >
-                  <span className="text-base leading-none">{meta.flag}</span>
-                  <span className="text-[13px] font-medium">{meta.name}</span>
-                </button>
-              );
-            })}
-          </div>
-        )}
-      </div>
+  const languagePicker = (
+    <div className="relative shrink-0 ms-auto">
+      <button
+        onClick={() => setShowLangMenu(!showLangMenu)}
+        aria-expanded={showLangMenu}
+        className="p97-pill flex items-center gap-2 uppercase"
+      >
+        <Globe size={16} />
+        {(languages[language] || languages.fr).shortName}
+        <ChevronDown size={14} className={`transition-transform duration-300 ${showLangMenu ? 'rotate-180' : ''}`} />
+      </button>
 
-      {!hideHeader ? (
-        <div className="flex justify-between items-start mb-10">
-          <div className="flex items-center gap-4">
-            <div className="p97-icon-tile p-3.5">
-              <ShieldCheck size={28} style={{ color: 'var(--p97-accent)' }} strokeWidth={1.8} />
-            </div>
-            <div>
-              <h1 className="p97-luxe-title text-2xl">{t.appTitle}</h1>
-              <p className="p97-eyebrow mt-1">{t.guardianProtocol}</p>
-            </div>
-          </div>
-        </div>
-      ) : (
-        <div className="mb-10 relative min-h-14">
-          <div>
-            <h2 className="p97-luxe-title text-2xl">{t.settings}</h2>
-            <p className="p97-eyebrow mt-1">{t.protocolEdition}</p>
-          </div>
-          {onCancel && (
-            <button
-              onClick={onCancel}
-              aria-label={t.settings}
-              className={`absolute top-0 ${isRtl ? 'left-0' : 'right-0'} p-3 p97-luxe-card transition-colors`}
-              style={{ color: 'var(--p97-text-2)' }}
-            >
-              {isRtl ? <ArrowRight size={20} /> : <ArrowLeft size={20} />}
-            </button>
-          )}
+      {showLangMenu && (
+        <div className="absolute top-full end-0 z-50 mt-2 p-1.5 min-w-[200px] rounded-[var(--p97-r-lg)] bg-[var(--p97-bg)] border border-[var(--p97-line-strong)]">
+          {Object.entries(languages).map(([code, meta]) => {
+            const isActive = language === code;
+            return (
+              <button
+                key={code}
+                onClick={() => selectLanguage(code)}
+                aria-current={isActive ? 'true' : undefined}
+                lang={code}
+                dir={meta.dir}
+                className={`w-full min-h-[48px] px-4 rounded-full text-start ${isActive ? 'font-semibold bg-[var(--p97-text)] text-[var(--p97-bg)]' : ''}`}
+              >
+                {meta.name}
+              </button>
+            );
+          })}
         </div>
       )}
+    </div>
+  );
 
-      <div className="space-y-6">
-        <div className="p97-luxe-card p97-section flex items-center justify-between">
-           <div className="flex items-center gap-3">
-             <Cloud
-               size={20}
-               style={{ color: dbState === 'CONNECTED' ? 'var(--p97-safe)' : 'var(--p97-text-3)' }}
-               className={dbState === 'CONNECTED' ? '' : 'animate-pulse'}
-             />
-             <div>
-               <p className="p97-eyebrow">{t.cloudStatus}</p>
-               <p className="text-sm font-semibold mt-0.5" style={{ color: 'var(--p97-text)' }}>
-                 {dbState === 'CONNECTED' ? t.cloudConnected : t.cloudSyncing}
-               </p>
-             </div>
-           </div>
-           {dbState === 'CONNECTED' && <span className="w-2 h-2 rounded-full" style={{ background: 'var(--p97-safe)' }} />}
+  return (
+    <div className="p97-screen">
+      <div className="p97-scroll p97-scrollbar text-[1.0625rem]">
+        <div className="flex justify-between items-center gap-3">
+          {hideHeader && onCancel && (
+            <button onClick={onCancel} aria-label={t.settings} className="p97-icon-btn">
+              {isRtl ? <ArrowRight size={22} /> : <ArrowLeft size={22} />}
+            </button>
+          )}
+          {languagePicker}
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        {!hideHeader ? (
+          <div className="mb-4">
+            <div aria-hidden="true" dir="ltr" className="p97-hero text-start [[dir=rtl]_&]:text-right text-[var(--p97-hero-off)]">97</div>
+            <h1 className="p97-title-l">{t.appTitle}</h1>
+            <p className="p97-muted">{t.guardianProtocol}</p>
+          </div>
+        ) : (
+          <div className="mt-3 mb-4">
+            <h1 className="p97-title-xl">{t.settings}</h1>
+            <p className="p97-muted">{t.protocolEdition}</p>
+          </div>
+        )}
+
+        <div className="p97-rows">
+          <div className="p97-row min-h-[52px]">
+            <span>{t.cloudStatus}</span>
+            <strong className={dbState === 'CONNECTED' ? undefined : 'p97-muted animate-pulse'}>
+              {dbState === 'CONNECTED' ? t.cloudConnected : t.cloudSyncing}
+            </strong>
+          </div>
           {([
-            { key: 'gps', state: geoState, Icon: MapPin, label: 'GPS', test: testGeo },
-            { key: 'mic', state: micState, Icon: Mic, label: 'Micro', test: testMic },
-          ]).map(({ key, state, Icon, label, test }) => {
+            { key: 'gps', state: geoState, label: 'GPS', test: testGeo },
+            { key: 'mic', state: micState, label: 'Micro', test: testMic },
+          ]).map(({ key, state, label, test }) => {
             const ok = state === 'SUCCESS';
-            const failed = state === 'ERROR';
             return (
-              <section
-                key={key}
-                className="p97-luxe-card p97-section flex flex-col gap-3"
-                style={ok ? { borderColor: 'var(--p97-safe-line)' } : failed ? { borderColor: 'var(--p97-accent-line)' } : undefined}
-              >
-                <h2 className="flex items-center gap-2 text-sm font-semibold" style={{ color: 'var(--p97-text)' }}>
-                  <Icon size={15} style={{ color: ok ? 'var(--p97-safe)' : failed ? 'var(--p97-accent)' : 'var(--p97-text-3)' }} />
-                  {label}
-                </h2>
+              <div key={key} className="p97-row min-h-[60px]">
+                <span className={state === 'ERROR' ? '!text-[var(--p97-error-text)]' : undefined}>{label}</span>
                 <button
                   onClick={test}
-                  className="w-full py-2.5 rounded-[var(--p97-r-sm)] text-[13px] font-medium transition-colors"
-                  style={ok
-                    ? { background: 'var(--p97-safe-soft)', color: 'var(--p97-safe)', border: '1px solid var(--p97-safe-line)' }
-                    : { background: 'var(--p97-surface-2)', color: 'var(--p97-text)', border: '1px solid var(--p97-line)' }}
+                  className={`${ok ? 'min-h-[48px] min-w-[48px] font-semibold' : 'p97-pill !bg-[var(--p97-text)] !text-[var(--p97-bg)] !border-[var(--p97-text)]'} ${state === 'LOADING' ? 'animate-pulse' : ''}`}
                 >
                   {ok ? 'Actif' : 'Activer'}
                 </button>
-              </section>
+              </div>
             );
           })}
         </div>
 
-        <section className="p97-luxe-card p97-section">
-          <h2 className="flex items-center gap-2 text-sm font-semibold mb-4" style={{ color: 'var(--p97-text)' }}>
-            <Key size={16} style={{ color: 'var(--p97-text-3)' }} />{t.pinCode}
-          </h2>
-          <input type="password" maxLength={4} inputMode="numeric" placeholder="••••" value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))}
-            className="p97-field p-4 text-center text-2xl font-semibold tracking-[0.6em]" />
+        <section className="mt-7">
+          <h2 className="p97-title-m mb-2">{t.pinCode}</h2>
+          <input type="password" maxLength={4} inputMode="numeric" dir="ltr" aria-label={t.pinCode} placeholder="••••" value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))}
+            className="p97-input !min-h-[64px] text-center !text-[1.75rem] tracking-[0.6em]" />
         </section>
 
-        <section className="p97-luxe-card p97-section">
-          <h2 className="flex items-center gap-2 text-sm font-semibold mb-4" style={{ color: 'var(--p97-text)' }}>
-            <UserPlus size={16} style={{ color: 'var(--p97-text-3)' }} />{t.identityLabel}
-          </h2>
-          <input type="text" placeholder={t.identityPlaceholder} value={ownerName} onChange={(e) => setOwnerName(e.target.value)} className="p97-field p-3.5 text-sm mb-3" />
-          <input type="tel" placeholder={t.ownerPhonePlaceholder || '+33...'} value={ownerPhone} onChange={(e) => setOwnerPhone(e.target.value)} className="p97-field p-3.5 text-sm" />
-          <p className="text-xs leading-relaxed mt-3" style={{ color: 'var(--p97-text-3)' }}>{t.ownerPhoneHint || 'Ce numéro permet à vos contacts de recevoir le HELP même hors du rayon 1 km.'}</p>
+        <section className="mt-7">
+          <h2 className="p97-title-m mb-2">{t.identityLabel}</h2>
+          <input type="text" aria-label={t.identityLabel} placeholder={t.identityPlaceholder} value={ownerName} onChange={(e) => setOwnerName(e.target.value)} className="p97-input mb-2" />
+          <input type="tel" dir="ltr" aria-label={t.ownerPhonePlaceholder || '+33...'} placeholder={t.ownerPhonePlaceholder || '+33...'} value={ownerPhone} onChange={(e) => setOwnerPhone(e.target.value)} className={ltrField} />
+          <p className="p97-muted text-[0.9375rem] leading-snug mt-2">{t.ownerPhoneHint || 'Ce numéro permet à vos contacts de recevoir le HELP même hors du rayon 1 km.'}</p>
         </section>
 
-        <section className="p97-luxe-card p97-section">
-          <h2 className="flex items-center gap-2 text-sm font-semibold mb-4" style={{ color: 'var(--p97-text)' }}>
-            <UserPlus size={16} style={{ color: 'var(--p97-text-3)' }} />{t.emergencyContacts}
-          </h2>
-          <div className="space-y-2 mb-5">
+        <section className="mt-7">
+          <h2 className="p97-title-m mb-2">{t.emergencyContacts}</h2>
+          <div className="p97-rows mb-3">
             {contacts.map(c => (
-              <div key={c.id} className="p97-mini-card flex items-center justify-between p-3.5">
-                <div className="text-left min-w-0">
-                  <p className="text-sm font-semibold truncate" style={{ color: 'var(--p97-text)' }}>{c.name}</p>
-                  <p className="text-xs font-mono mt-0.5" style={{ color: 'var(--p97-text-3)' }}>{c.phone}</p>
+              <div key={c.id} className="flex items-center justify-between gap-3 py-2.5 border-b border-[var(--p97-line)]">
+                <div className="min-w-0">
+                  <p className="font-semibold break-words">{c.name}</p>
+                  <p dir="ltr" className="p97-muted [[dir=rtl]_&]:text-right break-all">{c.phone}</p>
                 </div>
                 <button
                   onClick={() => setContacts(contacts.filter(x => x.id !== c.id))}
                   aria-label={`${t.delete || 'Supprimer'} ${c.name}`}
-                  className="p-2 shrink-0 transition-colors hover:text-[var(--p97-accent)]"
-                  style={{ color: 'var(--p97-text-3)' }}
+                  className="p97-icon-btn !text-[var(--p97-error-text)]"
                 >
-                  <Trash2 size={16} />
+                  <Trash2 size={20} />
                 </button>
               </div>
             ))}
           </div>
-          <div className="space-y-3">
-            <div className="grid grid-cols-2 gap-2">
-              <input type="text" placeholder={t.contactNamePlaceholder} value={newName} onChange={(e) => setNewName(e.target.value)} className="p97-field p-3 text-sm" />
-              <input type="tel" placeholder={t.contactPhonePlaceholder} value={newPhone} onChange={(e) => setNewPhone(e.target.value)} className="p97-field p-3 text-sm" />
-            </div>
-            <p className="text-xs leading-relaxed" style={{ color: 'var(--p97-text-3)' }}>{t.contactDeliveryHint}</p>
-            <button onClick={addContact} className="w-full p97-mini-card py-3 text-[13px] font-medium transition-all active:scale-[0.99]" style={{ color: 'var(--p97-text)' }}>{t.add}</button>
+          <div className="grid grid-cols-2 gap-2">
+            <input type="text" aria-label={t.contactNamePlaceholder} placeholder={t.contactNamePlaceholder} value={newName} onChange={(e) => setNewName(e.target.value)} className="p97-input" />
+            <input type="tel" dir="ltr" aria-label={t.contactPhonePlaceholder} placeholder={t.contactPhonePlaceholder} value={newPhone} onChange={(e) => setNewPhone(e.target.value)} className={ltrField} />
           </div>
+          <p className="p97-muted text-[0.9375rem] leading-snug my-2">{t.contactDeliveryHint}</p>
+          <button onClick={addContact} className="p97-outline">{t.add}</button>
         </section>
 
-        <button disabled={!isReady} onClick={() => onComplete(ownerName.trim(), ownerPhone.trim(), contacts, pin, guardianNetwork, language)} className="w-full p97-sos-luxe py-4 text-sm font-semibold transition-all active:scale-[0.99] disabled:opacity-30 disabled:cursor-not-allowed">
+        <button disabled={!isReady} onClick={() => onComplete(ownerName.trim(), ownerPhone.trim(), contacts, pin, guardianNetwork, language)} className="p97-solid p97-big mt-7 mb-2">
           {initialConfig?.pin ? t.saveChanges : t.activateProtection}
         </button>
       </div>

@@ -58,10 +58,18 @@ const MapView: React.FC<Props> = ({ lat, lng, zoom = 15 }) => {
     };
   }, [lat, lng, zoom]);
 
+  // La taille du conteneur peut n'être connue qu'après la création de la carte.
+  useEffect(() => {
+    if (!mapRef.current) return;
+    const observer = new ResizeObserver(() => mapInstance.current?.invalidateSize());
+    observer.observe(mapRef.current);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div 
       ref={mapRef} 
-      className="w-full h-full rounded-2xl overflow-hidden shadow-inner saturate-125 contrast-110"
+      className="w-full h-full overflow-hidden saturate-125 contrast-110"
       style={{ touchAction: 'pan-x pan-y' }}
     />
   );

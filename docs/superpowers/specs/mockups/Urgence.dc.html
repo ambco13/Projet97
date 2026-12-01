@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Urgence — avant / après</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width:1330px;height:1080px;box-sizing:border-box;padding:40px;display:grid;grid-template-columns:repeat(3,390px);gap:40px;align-content:start;background:#d9d9d9;color:#111;font-family:Barlow,sans-serif">
+
+<section style="display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:22px">Avant</h2>
+<div style="height:844px;box-sizing:border-box;background:#0b0505;color:#f4f4f5;border-radius:36px;padding:24px;display:flex;flex-direction:column;gap:16px;font-family:Inter,sans-serif;font-size:13px">
+<div style="display:flex;justify-content:space-between;color:#ee5a4d;font-weight:600"><span>● SOS ACTIF</span><span style="color:#71717a">[s]s</span></div>
+<div style="height:256px;flex:none;background:#101013;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#71717a">Carte GPS</div>
+<div style="background:#ee5a4d;border-radius:24px;padding:20px;text-align:center;font-weight:600">ALERTER LES CONTACTS<br><span style="font-weight:400">Envoi de la localisation</span></div>
+<div style="background:#101013;border-radius:24px;padding:20px">MP Projet 97 envoyé. Ouverture de Messages...</div>
+<div style="background:#101013;border-radius:24px;padding:20px;color:#a1a1aa"><div style="font-size:11px;color:#71717a">DISSUASION VOCALE</div><em>« Alerte. Ta position est diffusée. De l'aide arrive. »</em><div style="color:#34d399;margin-top:12px">[N] gardiens proches alertés (≤ 1 km)</div></div>
+<div style="flex:1"></div>
+<div style="background:#17171c;border-radius:16px;padding:16px;text-align:center">DÉSACTIVER (PIN)</div>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:22px">Après : alerte envoyée</h2>
+<div style="height:844px;box-sizing:border-box;background:#d70015;color:#fff;border-radius:36px;overflow:hidden;display:flex;flex-direction:column">
+<div style="padding:28px 24px 16px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><h1 style="margin:0;font:700 60px 'Barlow Condensed',sans-serif">SOS actif</h1><span style="font:700 44px 'Barlow Condensed',sans-serif">[s] s</span></div>
+<p role="status" style="margin:4px 0 0;font-size:18px;font-weight:600">MP Projet 97 envoyé. Ouverture de Messages...</p>
+<p style="margin:4px 0 0;font-size:18px">[N] gardiens proches alertés (≤ 1 km)</p>
+</div>
+<div role="img" aria-label="Carte de votre position" style="flex:1;background:#1b1b1b;display:flex;align-items:center;justify-content:center;color:#b5b5b5"><span style="width:22px;height:22px;border-radius:50%;background:#d70015;border:4px solid #fff"></span></div>
+<div style="background:#000;padding:16px 24px 24px;display:flex;flex-direction:column;gap:12px">
+<div style="font-size:15px;line-height:1.4;color:#b5b5b5"><strong style="color:#fff">Dissuasion vocale</strong><br>« Alerte. Ta position est diffusée. De l'aide arrive. »</div>
+<button style="min-height:104px;border:0;border-radius:52px;background:#fff;color:#000;font:700 32px/1.1 'Barlow Condensed',sans-serif">Alerter les contacts<br><span style="font:400 16px Barlow,sans-serif">Envoi de la localisation</span></button>
+<button style="min-height:56px;border:2px solid #fff;border-radius:28px;background:#000;color:#fff;font:600 18px Barlow,sans-serif">Désactiver (PIN)</button>
+</div>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:22px">Après : recherche GPS</h2>
+<div style="height:844px;box-sizing:border-box;background:#d70015;color:#fff;border-radius:36px;overflow:hidden;display:flex;flex-direction:column">
+<div style="padding:28px 24px 16px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><h1 style="margin:0;font:700 60px 'Barlow Condensed',sans-serif">SOS actif</h1><span style="font:700 44px 'Barlow Condensed',sans-serif">[s] s</span></div>
+</div>
+<div style="flex:1;background:#1b1b1b;display:flex;align-items:center;justify-content:center;font-size:18px">Recherche GPS…</div>
+<div style="background:#000;padding:16px 24px 24px;display:flex;flex-direction:column;gap:12px">
+<div style="font-size:15px;line-height:1.4;color:#b5b5b5"><strong style="color:#fff">Dissuasion vocale</strong><br>« Alerte. Ta position est diffusée. De l'aide arrive. »</div>
+<button disabled style="min-height:104px;border:0;border-radius:52px;background:#2a2a2a;color:#9a9a9a;font:700 32px/1.1 'Barlow Condensed',sans-serif">Alerter les contacts<br><span style="font:400 16px Barlow,sans-serif">Envoi de la localisation</span></button>
+<button style="min-height:56px;border:2px solid #fff;border-radius:28px;background:#000;color:#fff;font:600 18px Barlow,sans-serif">Désactiver (PIN)</button>
+</div>
+</div>
+<p style="margin:0;font-size:15px;line-height:1.5">Fond rouge réservé à l'urgence : le changement d'état se voit de loin. L'état d'envoi remonte en haut. Autres messages : "MP Projet 97 en cours avant SMS natif...", "MP appli indisponible: ouverture de Messages quand même." Pendant l'envoi, le bouton est désactivé et son sous-titre affiche le message en cours.</p>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1330,"height":1080}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
