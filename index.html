@@ -13,7 +13,7 @@
     <link rel="manifest" href="/manifest.json">
     <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-    <link rel="preload" as="image" href="/icons/splash-97.png">
+    <link rel="preload" as="image" href="/icons/splash-chiffres.png">
     
     <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
@@ -338,8 +338,8 @@
 
         /* ============================================================
            LANCEMENT — le logo monte depuis un masque, un trait s'étire,
-           puis le disque rouge du 97 grandit en rond jusqu'à couvrir
-           l'écran, qui s'efface. Ne capte aucun toucher.
+           puis un disque rouge naît derrière le 97 et grandit jusqu'à
+           couvrir l'écran, qui s'efface. Ne capte aucun toucher.
            ============================================================ */
         .p97-splash {
             --p97-splash-size: min(60vw, 50dvh, 260px);
@@ -353,20 +353,17 @@
             pointer-events: none;
             transition: opacity .45s ease .75s;
         }
-        /* Disque rouge superposé à celui du logo (32,8 % de la largeur de l'image) :
-           net à toute taille, contrairement à l'image agrandie. */
         .p97-splash::before {
             content: '';
             position: absolute;
             inset: 0;
             z-index: 1;
             background: var(--p97-accent);
-            clip-path: circle(calc(var(--p97-splash-size) * .328));
-            opacity: 0;
+            clip-path: circle(0);
             transition: clip-path .8s cubic-bezier(.65, 0, .35, 1);
         }
         .p97-splash-out { opacity: 0; }
-        .p97-splash-out::before { opacity: 1; clip-path: circle(75%); }
+        .p97-splash-out::before { clip-path: circle(75%); }
         .p97-splash-mark {
             position: relative;
             z-index: 2;
@@ -381,8 +378,6 @@
             height: 100%;
             transform: translateY(110%);
             animation: p97-splash-up 1s var(--p97-ease-splash) forwards;
-            /* Coupe le liseré noir du PNG, qui apparaîtrait sur le disque agrandi. */
-            clip-path: circle(32.8%);
         }
         .p97-splash-line {
             position: absolute;
@@ -430,7 +425,7 @@
 <body>
     <div id="root"></div>
     <div id="splash" class="p97-splash" aria-hidden="true">
-        <div class="p97-splash-mark"><img src="/icons/splash-97.png" alt=""></div>
+        <div class="p97-splash-mark"><img src="/icons/splash-chiffres.png" alt=""></div>
         <span class="p97-splash-line"></span>
     </div>
     <script type="module" src="/index.tsx"></script>

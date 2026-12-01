@@ -4,7 +4,7 @@ const ASSETS = [
   '/',
   '/manifest.json',
   '/icons/icon-192.png',
-  '/icons/splash-97.png'
+  '/icons/splash-chiffres.png'
 ];
 
 self.addEventListener('install', (event) => {
