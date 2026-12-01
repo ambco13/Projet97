@@ -393,14 +393,20 @@
             animation: p97-splash-up 1s var(--p97-ease-splash) forwards;
         }
         .p97-splash-line {
+            --p97-line-gap: calc(var(--p97-splash-size) / 2 + 22px);
             position: absolute;
-            top: calc(50% + var(--p97-splash-size) / 2 + 22px);
+            top: calc(50% + var(--p97-line-gap));
+            /* Même centre de zoom que le logo. */
+            transform-origin: 50% calc(-1 * var(--p97-line-gap));
+            transition: scale .9s cubic-bezier(.65, 0, .35, 1);
             width: 120px;
             height: 1px;
             background: var(--p97-accent);
             transform: scaleX(0);
             animation: p97-splash-grow 1.1s var(--p97-ease-splash) .55s forwards;
         }
+        /* « scale » s'ajoute au « transform » conservé par l'animation d'entrée. */
+        .p97-splash-out .p97-splash-line { scale: var(--p97-zoom); }
         @keyframes p97-splash-up { to { transform: none; } }
         @keyframes p97-splash-grow { to { transform: scaleX(1); } }
         @media (prefers-reduced-motion: reduce) {
