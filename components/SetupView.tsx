@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Trash2, ArrowLeft, ArrowRight, Globe, ChevronDown } from 'lucide-react';
 import { Contact, AppConfig } from '../types';
 import { languages } from '../translations';
@@ -27,6 +27,17 @@ const SetupView: React.FC<Props> = ({ onComplete, onLanguageChange, onCancel, in
   const [dbState, setDbState] = useState<'OFFLINE' | 'SYNCING' | 'CONNECTED'>('SYNCING');
   const [showLangMenu, setShowLangMenu] = useState(false);
   const isRtl = (languages[language] || languages.fr).dir === 'rtl';
+  const roundSubmitRef = useRef<HTMLButtonElement>(null);
+  const [roundSubmitVisible, setRoundSubmitVisible] = useState(true);
+
+  // La barre du bas ne prend le relais que lorsque le bouton rond sort de l'écran.
+  useEffect(() => {
+    const button = roundSubmitRef.current;
+    if (!button) return;
+    const observer = new IntersectionObserver(([entry]) => setRoundSubmitVisible(entry.isIntersecting));
+    observer.observe(button);
+    return () => observer.disconnect();
+  }, [hideHeader]);
 
   useEffect(() => {
     if (!initialConfig?.pin) {
@@ -75,6 +86,9 @@ const SetupView: React.FC<Props> = ({ onComplete, onLanguageChange, onCancel, in
   };
 
   const isReady = ownerName.trim().length > 0 && ownerPhone.trim().length > 0 && contacts.length > 0 && pin.length === 4 && geoState === 'SUCCESS' && micState === 'SUCCESS';
+
+  const submit = () => onComplete(ownerName.trim(), ownerPhone.trim(), contacts, pin, guardianNetwork, language);
+  const submitLabel = initialConfig?.pin ? t.saveChanges : t.activateProtection;
 
   const ltrField = 'p97-input [[dir=rtl]_&]:text-right';
 
@@ -126,7 +140,12 @@ const SetupView: React.FC<Props> = ({ onComplete, onLanguageChange, onCancel, in
 
         {!hideHeader ? (
           <div className="mb-4">
-            <div aria-hidden="true" dir="ltr" className="p97-hero text-start [[dir=rtl]_&]:text-right text-[var(--p97-hero-off)]">97</div>
+            <div className="p97-hero-row">
+              <div aria-hidden="true" dir="ltr" className="p97-hero text-[var(--p97-hero-off)]">97</div>
+              <button ref={roundSubmitRef} type="button" disabled={!isReady} onClick={submit} className="p97-toggle" data-active="false">
+                {submitLabel}
+              </button>
+            </div>
             <h1 className="p97-title-l">{t.appTitle}</h1>
             <p className="p97-muted">{t.guardianProtocol}</p>
           </div>
@@ -203,10 +222,20 @@ const SetupView: React.FC<Props> = ({ onComplete, onLanguageChange, onCancel, in
           <button onClick={addContact} className="p97-outline">{t.add}</button>
         </section>
 
-        <button disabled={!isReady} onClick={() => onComplete(ownerName.trim(), ownerPhone.trim(), contacts, pin, guardianNetwork, language)} className="p97-solid p97-big mt-7 mb-2">
-          {initialConfig?.pin ? t.saveChanges : t.activateProtection}
-        </button>
+        {hideHeader && (
+          <button disabled={!isReady} onClick={submit} className="p97-solid p97-big mt-7 mb-2">
+            {submitLabel}
+          </button>
+        )}
       </div>
+
+      {!hideHeader && !roundSubmitVisible && (
+        <div className="p97-actions !pb-[calc(12px+var(--p97-safe-bottom))]">
+          <button disabled={!isReady} onClick={submit} className="p97-solid p97-big py-2">
+            {submitLabel}
+          </button>
+        </div>
+      )}
     </div>
   );
 };
