@@ -286,6 +286,7 @@
            ============================================================ */
         .p97-title-sos { font-family: var(--p97-font-condensed); font-weight: 700; font-size: clamp(2.25rem, min(7.1dvh, 15vw), 3.75rem); line-height: 1.05; }
         .p97-emergency-map { min-height: 120px; }
+        .p97-pin-dots { min-height: 64px; }
         .p97-keypad {
             flex: none;
             display: grid;
@@ -310,6 +311,8 @@
             .p97-emergency-map { min-height: 0; }
             .p97-big { min-height: 56px; font-size: 1.5rem; }
             .p97-keypad { grid-auto-rows: 48px; }
+            .p97-pin-close { position: absolute; inset-inline-end: 24px; }
+            .p97-pin-dots { min-height: 40px; }
             .p97-key { font-size: 1.75rem; }
             .p97-actions { flex-direction: row; align-items: center; gap: 12px; }
             .p97-actions .p97-outline { margin-bottom: 0; }

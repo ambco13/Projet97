@@ -31,10 +31,10 @@ const PinPad: React.FC<Props> = ({ correctPin, language, onSuccess, onCancel, tr
 
   return (
     <div className="p97-page absolute inset-0 z-[100] flex flex-col overflow-y-auto px-6" style={{ paddingTop: 'calc(clamp(14px, 3.3dvh, 28px) + var(--p97-safe-top))', paddingBottom: 'calc(12px + var(--p97-safe-bottom))' }}>
-      <button onClick={onCancel} aria-label={t.close || 'Fermer'} className="p97-icon-btn self-end"><X size={22} /></button>
+      <button onClick={onCancel} aria-label={t.close || 'Fermer'} className="p97-icon-btn p97-pin-close self-end"><X size={22} /></button>
       <h1 className="p97-title-l mt-2">{t.deactivationSos}</h1>
       <p className="p97-muted text-lg">{t.enterPin}</p>
-      <div className="flex-1 flex items-center justify-center min-h-[64px]">
+      <div className="p97-pin-dots flex-1 flex items-center justify-center">
         <div dir="ltr" className={`flex gap-6 ${error ? 'animate-shake' : ''}`} role="status" aria-label={`${input.length}/4`}>
           {[0, 1, 2, 3].map(i => (
             <div
