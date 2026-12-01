@@ -142,7 +142,7 @@ const SetupView: React.FC<Props> = ({ onComplete, onLanguageChange, onCancel, in
           <div className="mb-4">
             <div className="p97-hero-row">
               <div aria-hidden="true" dir="ltr" className="p97-hero text-[var(--p97-hero-off)]">97</div>
-              <button ref={roundSubmitRef} type="button" disabled={!isReady} onClick={submit} className="p97-toggle" data-active="false">
+              <button ref={roundSubmitRef} type="button" disabled={!isReady} onClick={submit} className="p97-toggle top-[calc(var(--p97-hero-size)*0.2)]" data-active="false">
                 {submitLabel}
               </button>
             </div>
