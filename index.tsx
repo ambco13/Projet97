@@ -18,7 +18,10 @@ root.render(
 const SPLASH_HOLD_MS = 1500;
 const splash = document.getElementById('splash');
 if (splash) {
-  splash.addEventListener('transitionend', () => splash.remove(), { once: true });
+  // Les transitions du logo et du disque remontent aussi : seul le fondu final compte.
+  splash.addEventListener('transitionend', (event) => {
+    if (event.target === splash && event.propertyName === 'opacity' && !event.pseudoElement) splash.remove();
+  });
   window.setTimeout(() => splash.classList.add('p97-splash-out'), SPLASH_HOLD_MS);
 }
 

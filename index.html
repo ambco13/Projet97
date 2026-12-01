@@ -338,35 +338,55 @@
 
         /* ============================================================
            LANCEMENT — le logo monte depuis un masque, un trait s'étire,
-           puis un cercle s'ouvre depuis le centre (effet « Forme »).
-           Ne capte aucun toucher.
+           puis le disque rouge du 97 grandit en rond jusqu'à couvrir
+           l'écran, qui s'efface. Ne capte aucun toucher.
            ============================================================ */
-        /* Rayon du cercle : déclaré pour pouvoir l'animer. */
-        @property --p97-hole { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
         .p97-splash {
+            --p97-splash-size: min(60vw, 50dvh, 260px);
             position: fixed;
             inset: 0;
             z-index: 200;
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 22px;
             background: var(--p97-bg);
             pointer-events: none;
-            -webkit-mask-image: radial-gradient(circle farthest-corner, transparent var(--p97-hole), #000 calc(var(--p97-hole) + 1px));
-            mask-image: radial-gradient(circle farthest-corner, transparent var(--p97-hole), #000 calc(var(--p97-hole) + 1px));
-            transition: --p97-hole 1.2s cubic-bezier(.65, 0, .35, 1);
+            transition: opacity .45s ease .75s;
         }
-        .p97-splash-out { --p97-hole: 100%; }
-        .p97-splash-mark { width: min(60vw, 50dvh, 260px); aspect-ratio: 1; overflow: hidden; }
+        /* Disque rouge superposé à celui du logo (32,8 % de la largeur de l'image) :
+           net à toute taille, contrairement à l'image agrandie. */
+        .p97-splash::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: var(--p97-accent);
+            clip-path: circle(calc(var(--p97-splash-size) * .328));
+            opacity: 0;
+            transition: clip-path .8s cubic-bezier(.65, 0, .35, 1);
+        }
+        .p97-splash-out { opacity: 0; }
+        .p97-splash-out::before { opacity: 1; clip-path: circle(75%); }
+        .p97-splash-mark {
+            position: relative;
+            z-index: 2;
+            width: var(--p97-splash-size);
+            aspect-ratio: 1;
+            overflow: hidden;
+            transition: transform .8s cubic-bezier(.65, 0, .35, 1);
+        }
+        .p97-splash-out .p97-splash-mark { transform: scale(2.2); }
         .p97-splash-mark img {
             width: 100%;
             height: 100%;
             transform: translateY(110%);
             animation: p97-splash-up 1s var(--p97-ease-splash) forwards;
+            /* Coupe le liseré noir du PNG, qui apparaîtrait sur le disque agrandi. */
+            clip-path: circle(32.8%);
         }
         .p97-splash-line {
+            position: absolute;
+            top: calc(50% + var(--p97-splash-size) / 2 + 22px);
             width: 120px;
             height: 1px;
             background: var(--p97-accent);
