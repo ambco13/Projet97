@@ -338,7 +338,7 @@
 
         /* ============================================================
            LANCEMENT — le logo monte depuis un masque, un trait s'étire,
-           puis un disque rouge naît derrière le 97 et grandit jusqu'à
+           puis un disque rouge apparaît autour du 97 et grandit jusqu'à
            couvrir l'écran, qui s'efface. Ne capte aucun toucher.
            ============================================================ */
         .p97-splash {
@@ -353,17 +353,20 @@
             pointer-events: none;
             transition: opacity .45s ease .75s;
         }
+        /* Le disque entoure le 97 dès son apparition : parti de zéro, il pointerait
+           d'abord entre les chiffres. */
         .p97-splash::before {
             content: '';
             position: absolute;
             inset: 0;
             z-index: 1;
             background: var(--p97-accent);
-            clip-path: circle(0);
-            transition: clip-path .8s cubic-bezier(.65, 0, .35, 1);
+            clip-path: circle(calc(var(--p97-splash-size) * .344));
+            opacity: 0;
+            transition: clip-path .8s cubic-bezier(.65, 0, .35, 1), opacity .25s ease;
         }
         .p97-splash-out { opacity: 0; }
-        .p97-splash-out::before { clip-path: circle(75%); }
+        .p97-splash-out::before { opacity: 1; clip-path: circle(75%); }
         .p97-splash-mark {
             position: relative;
             z-index: 2;
