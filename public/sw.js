@@ -1,10 +1,10 @@
-const CACHE_NAME = 'projet97-v3';
+const CACHE_NAME = 'projet97-v4';
+// Fichiers du même domaine uniquement : un seul échec annule l'installation.
 const ASSETS = [
   '/',
-  '/index.html',
   '/manifest.json',
-  'https://cdn.tailwindcss.com',
-  'https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Hebrew:wght@400;600;700&display=swap'
+  '/icons/icon-192.png',
+  '/icons/splash-97.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -24,6 +24,22 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
+  // Pages : réseau d'abord, pour qu'un déploiement soit visible immédiatement.
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put('/', copy)));
+          }
+          return response;
+        })
+        .catch(() => caches.match('/'))
+    );
+    return;
+  }
+
   event.respondWith(
     caches.match(event.request).then((response) => response || fetch(event.request))
   );
@@ -34,8 +50,7 @@ self.addEventListener('push', (event) => {
   const title = payload.title || 'Projet 97';
   const options = {
     body: payload.body || 'HELP — une personne a besoin d’aide.',
-    icon: '/manifest.json',
-    badge: '/manifest.json',
+    icon: '/icons/icon-192.png',
     tag: payload.tag || 'p97-help',
     requireInteraction: true,
     data: {

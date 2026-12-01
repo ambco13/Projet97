@@ -10,8 +10,10 @@
     <meta name="theme-color" content="#000000">
     <meta name="description" content="Système de sécurité personnel intelligent.">
     
-    <link rel="manifest" href="manifest.json">
-    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/1067/1067562.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+    <link rel="preload" as="image" href="/icons/splash-97.png">
     
     <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
@@ -305,6 +307,41 @@
         }
         .p97-key:active { background: var(--p97-surface-1); }
 
+        /* ============================================================
+           LANCEMENT — logo centré et onde d'alerte. Ne capte aucun
+           toucher : l'application reste utilisable dessous.
+           ============================================================ */
+        .p97-splash {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--p97-bg);
+            pointer-events: none;
+            transition: opacity .35s var(--p97-ease) .7s;
+        }
+        .p97-splash-done { opacity: 0; }
+        .p97-splash-mark {
+            position: relative;
+            width: min(60vw, 60dvh, 260px);
+            aspect-ratio: 1;
+            animation: p97-splash-in .5s var(--p97-ease) both;
+        }
+        .p97-splash-mark img { position: relative; width: 100%; height: 100%; }
+        /* Le disque du logo occupe 68 % de l'image : l'onde part de son bord. */
+        .p97-splash-mark::before {
+            content: '';
+            position: absolute;
+            inset: 16%;
+            border: 2px solid var(--p97-accent);
+            border-radius: 50%;
+            animation: p97-splash-wave 1s ease-out .25s both;
+        }
+        @keyframes p97-splash-in { from { opacity: 0; transform: scale(.85); } }
+        @keyframes p97-splash-wave { from { opacity: .9; } to { opacity: 0; transform: scale(1.7); } }
+
         /* Écrans bas (paysage, petits téléphones couchés). */
         @media (max-height: 560px) {
             .p97-shell { margin-block: 0 !important; height: 100dvh !important; border-radius: 0 !important; }
@@ -337,6 +374,9 @@
 </head>
 <body>
     <div id="root"></div>
+    <div id="splash" class="p97-splash" aria-hidden="true">
+        <div class="p97-splash-mark"><img src="/icons/splash-97.png" alt=""></div>
+    </div>
     <script type="module" src="/index.tsx"></script>
 
 </body>
