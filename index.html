@@ -153,6 +153,15 @@
         .p97-screen { display: flex; flex-direction: column; flex: 1 0 auto; height: 100%; min-height: 0; }
         .p97-scroll { flex: 1 1 0; min-height: 0; overflow-y: auto; padding: clamp(14px, 3.3dvh, 28px) 24px 12px; }
         .p97-actions { flex: none; display: flex; flex-direction: column; gap: 6px; padding: 8px 24px 4px; }
+        /* Barre collée en bas : panneau aux coins hauts arrondis, le contenu défile dessous. */
+        .p97-sheet {
+            position: relative;
+            margin-top: calc(-1 * var(--p97-r-lg));
+            padding-block: 16px calc(12px + var(--p97-safe-bottom));
+            border-radius: var(--p97-r-xl) var(--p97-r-xl) 0 0;
+            background: var(--p97-surface-1);
+        }
+        .p97-screen:has(> .p97-sheet) > .p97-scroll { padding-bottom: calc(var(--p97-r-lg) + 12px); }
 
         /* ============================================================
            TYPOGRAPHIE

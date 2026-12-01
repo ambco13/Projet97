@@ -230,7 +230,7 @@ const SetupView: React.FC<Props> = ({ onComplete, onLanguageChange, onCancel, in
       </div>
 
       {!hideHeader && !roundSubmitVisible && (
-        <div className="p97-actions !pb-[calc(12px+var(--p97-safe-bottom))]">
+        <div className="p97-actions p97-sheet">
           <button disabled={!isReady} onClick={submit} className="p97-solid p97-big py-2">
             {submitLabel}
           </button>
