@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Users, Globe, ArrowUpRight, ArrowDownRight, Minus } from 'lucide-react';
 import { Contact } from '../types';
+import ProtectionToggle from './ProtectionToggle';
 import { PRESENCE_ENDPOINTS, PUSH_PUBLIC_KEY_ENDPOINTS, PUSH_SUBSCRIBE_ENDPOINTS } from '../apiEndpoints';
 
 interface Props {
@@ -346,7 +347,10 @@ const ProtectedView: React.FC<Props> = ({ contacts, ownerPhone, isListening, gua
           <strong className={protectionEnabled ? undefined : 'p97-muted'}>{statusLabel}</strong>
         </header>
 
-        <div aria-hidden="true" dir="ltr" className={`p97-hero mt-[1.9dvh] text-start [[dir=rtl]_&]:text-right ${protectionEnabled ? '' : 'text-[var(--p97-hero-off)]'}`}>97</div>
+        <div className="p97-hero-row mt-[1.9dvh]">
+          <div aria-hidden="true" dir="ltr" className={`p97-hero ${protectionEnabled ? '' : 'text-[var(--p97-hero-off)]'}`}>97</div>
+          <ProtectionToggle protectionEnabled={protectionEnabled} onToggle={onToggleProtection} translations={t} />
+        </div>
         <h1 className="p97-title-l">{t.protectionActive}</h1>
         <p className="p97-muted text-[1.0625rem] leading-snug mt-1 mb-3">{t.voiceInstruction}</p>
 
@@ -392,16 +396,11 @@ const ProtectedView: React.FC<Props> = ({ contacts, ownerPhone, isListening, gua
         )}
       </div>
 
-      <div className="p97-actions">
-        {protectionEnabled ? (
-          <>
-            <button onClick={onTrigger} className="p97-sos">{t.manualSos}</button>
-            <button onClick={onToggleProtection} className="p97-ghost">{t.disableProtection || 'Désactiver la protection'}</button>
-          </>
-        ) : (
-          <button onClick={onToggleProtection} className="p97-outline p97-big mb-3">{t.enableProtection || 'Activer la protection'}</button>
-        )}
-      </div>
+      {protectionEnabled && (
+        <div className="p97-actions pb-3">
+          <button onClick={onTrigger} className="p97-sos">{t.manualSos}</button>
+        </div>
+      )}
     </div>
   );
 };
