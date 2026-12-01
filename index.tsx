@@ -14,11 +14,12 @@ root.render(
   </React.StrictMode>
 );
 
-// L'écran de lancement s'efface une fois l'application affichée.
+// Le rideau de lancement se lève après l'entrée du logo.
+const SPLASH_HOLD_MS = 1500;
 const splash = document.getElementById('splash');
 if (splash) {
   splash.addEventListener('transitionend', () => splash.remove(), { once: true });
-  requestAnimationFrame(() => requestAnimationFrame(() => splash.classList.add('p97-splash-done')));
+  window.setTimeout(() => splash.classList.add('p97-splash-out'), SPLASH_HOLD_MS);
 }
 
 if ('serviceWorker' in navigator) {
